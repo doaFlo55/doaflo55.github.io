@@ -17,7 +17,7 @@ summary{cursor:pointer;font-weight:700;list-style:none}
 summary::-webkit-details-marker{display:none}
 :focus-visible{outline:1px solid #0ff;outline-offset:2px}
 .in{margin-top:8px;padding-top:8px;border-top:1px solid #222;font-size:.88em;color:#ddd}
-.k{word-break:break-all;padding:8px;margin:8px 0 10px;border-left:3px solid #ffd700;background:#0a0a0a}
+.k{word-break:break-all;padding:8px;margin:8px 0 0;border-left:3px solid #ffd700;background:#0a0a0a}
 .r{padding:8px;margin:0 0 10px;border-left:3px solid #0ff;background:#091114}
 .inv{padding:8px;margin:0 0 10px;border-left:3px solid #ffd700;background:#121006}
 table{width:100%;border-collapse:collapse}
@@ -30,15 +30,17 @@ ul{margin:4px 0 8px;padding-left:16px}
 .btn:hover,.btn:focus-visible{background:#f34;color:#000}
 .btn-cyan{border-color:#0ff}
 .btn-cyan:hover,.btn-cyan:focus-visible{background:#0ff;color:#000}
-.track-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px;margin-top:8px;border:1px solid #222;background:#090909}
-.track-meta{font-size:.85em;color:#aaa}
-.swap-box{margin-top:10px;padding:10px;border:1px solid #0ff;background:#071216}
-.field{margin-bottom:8px}
-.field label{display:block;font-size:.8em;color:#ccc;margin-bottom:3px}
-.field input,.field select{width:100%;padding:6px;background:#000;color:#fff;border:1px solid #333;font:inherit}
-.fmt-group{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
-.fmt-group label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:.9em}
-.unlock-panel{margin-top:10px;padding:10px;border-left:3px solid #ffd700;background:#110f05;display:none}
+.pool-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px;margin-top:8px;border:1px solid #222;background:#090909}
+.single-bar{margin-top:10px;padding:10px;border:1px solid #0ff;background:#071216;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.bar-item{display:flex;flex-direction:column;gap:3px;min-width:130px;flex:1}
+.bar-item label{font-size:.76em;color:#aaa}
+.bar-item select,.bar-item input{width:100%;padding:6px;background:#000;color:#fff;border:1px solid #333;font:inherit}
+.fmt-pills{display:flex;gap:4px}
+.fmt-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border:1px solid #333;background:#000;cursor:pointer;font-size:.86em;white-space:nowrap}
+.fmt-pill input{width:auto;margin:0}
+.fmt-pill.active{border-color:#ffd700;color:#ffd700}
+.live-strip{margin-top:8px;padding:8px;border-left:3px solid #0ff;background:#091114;font-size:.88em}
+.unlock-panel{margin-top:8px;padding:8px;border-left:3px solid #ffd700;background:#110f05;display:none}
 .unlock-panel.open{display:block}
 .status-msg{margin-top:6px;font-size:.82em;color:#ffd700;min-height:1.2em}
 .g{color:#ffd700}.m{color:#999}
@@ -52,67 +54,84 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
     <section class="b">
       <div class="m" style="text-align:center;font-size:.8em">FLOSS INTEGRATIONS &amp; SECURITIES LLC</div>
       <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
+    </section>
+
+    <section class="b bl">
+      <div class="m" style="font-size:.78em;font-weight:700;margin-bottom:6px">BANDLAB PROFILE</div>
+      <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
+      <div><strong>DOA FLOSS 💀🪽</strong></div>
+      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn">🎧 LISTEN ON BANDLAB</a>
+    </section>
+
+    <section class="b">
       <details open>
-        <summary>XLM Track Swap &amp; Format Unlock (FLAC / MP3)</summary>
+        <summary>XLM Wallet &amp; Repo Song Swap (MP3 $0.99 / FLAC $3.99)</summary>
         <div class="in">
-          <p style="margin-top:0" class="m">Select a track and format (<strong>FLAC</strong> lossless or <strong>MP3</strong>), send the exact <strong>XLM</strong> amount to the Stellar account above with the track memo, then unlock the file download.</p>
-          <div id="trackList"></div>
-          <div class="swap-box" id="swapBox">
-            <div style="font-weight:700;color:#0ff;margin-bottom:6px">CUSTOM XLM TRACK SWAP</div>
-            <div class="field">
-              <label for="trackSelect">Track</label>
-              <select id="trackSelect"></select>
+          <div class="single-bar" id="swapBar">
+            <div class="bar-item" style="flex:1.2">
+              <label for="walletChoice">GET XLM WALLET</label>
+              <select id="walletChoice">
+                <option value="lobstr" selected>LOBSTR (Stellar Wallet)</option>
+                <option value="stellarx">StellarX (Stellar DEX)</option>
+              </select>
+              <a id="getWalletBtn" href="https://lobstr.co" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="margin-top:6px;text-align:center">GET WALLET</a>
             </div>
-            <div class="field">
-              <label>Format</label>
-              <div class="fmt-group">
-                <label><input type="radio" name="audioFmt" value="flac" checked> FLAC (.flac)</label>
-                <label><input type="radio" name="audioFmt" value="mp3"> MP3 (.mp3)</label>
+            <div class="bar-item" style="flex:1.3">
+              <label>FORMAT (MARKET RATE)</label>
+              <div class="fmt-pills">
+                <label class="fmt-pill active" id="pillMp3"><input type="radio" name="audioFmt" value="mp3" checked> MP3 $0.99</label>
+                <label class="fmt-pill" id="pillFlac"><input type="radio" name="audioFmt" value="flac"> FLAC $3.99</label>
               </div>
+              <input id="liveXlmAmt" type="text" readonly style="margin-top:6px">
             </div>
-            <div class="field">
-              <label for="buyerMemo">Memo / Reference (included in payment summary)</label>
-              <input id="buyerMemo" type="text" readonly>
+            <div class="bar-item" style="flex:1.4">
+              <label for="repoFileSelect">REPO SONG FILE</label>
+              <select id="repoFileSelect"></select>
+              <input id="buyerMemo" type="text" readonly style="margin-top:6px">
             </div>
-            <div id="swapSummary" style="margin:8px 0;font-size:.9em"></div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button type="button" id="copyPayBtn" class="btn btn-cyan" style="margin-top:0">COPY XLM + ADDRESS</button>
-              <a id="stellarSepUrl" href="#" class="btn" style="margin-top:0">OPEN WALLET LINK</a>
-              <button type="button" id="unlockBtn" class="btn btn-cyan" style="margin-top:0">I SENT XLM — UNLOCK FILE</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a id="stellarSepUrl" href="#" class="btn" style="margin-top:0">PAY XLM</a>
+              <button type="button" id="swapSongsBtn" class="btn btn-cyan" style="margin-top:0">SWAP FOR THE SONGS</button>
+              <button type="button" id="copyPayBtn" class="btn btn-cyan" style="margin-top:0">COPY</button>
             </div>
-            <div class="status-msg" id="swapStatus" role="status" aria-live="polite"></div>
-            <div class="unlock-panel" id="unlockPanel">
-              <div><strong>UNLOCKED DOWNLOAD:</strong> <span id="unlockedLabel"></span></div>
-              <p class="m" style="margin:6px 0 8px">Verify settlement on <a id="explorerCheck" href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">StellarExpert</a> before distributing files.</p>
-              <a id="downloadLink" href="#" download class="btn" style="margin-top:0">DOWNLOAD SELECTED FILE</a>
+          </div>
+
+          <div class="live-strip" id="swapSummary"></div>
+          <div class="status-msg" id="swapStatus" role="status" aria-live="polite"></div>
+
+          <div class="unlock-panel" id="unlockPanel">
+            <div><strong>REPO SONG READY:</strong> <span id="unlockedLabel"></span></div>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <a id="downloadLink" href="#" download class="btn" style="margin-top:0">DOWNLOAD REPO FILE</a>
+              <a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">Check StellarExpert</a>
             </div>
           </div>
         </div>
       </details>
     </section>
+
     <section class="b">
       <details open>
-        <summary>Active Liquidity Pools 
-          (swap XLM/BTC/yXLM for eXCH and hold)</summary>
+        <summary>Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold)</summary>
         <div class="in">
-          <table>
-            <tr><td><strong>eXCH / XLM</strong></td><td><a href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">LBOIY6...M6VU XLM POOL</a></td></tr>
-            <tr><td><strong>eXCH / yXLM</strong></td><td><a href="https://stellar.expert/explorer/public/liquidity-pool/LBM3J3RIN2PX66UJTUDN7IGJBX7TDBAI5FWST3EMGCG7PR32RHCQERT7" target="_blank" rel="noopener noreferrer">LBM3J3...ERT7 YXLM POOL</a></td></tr>
-            <tr><td><strong>eXCH / BTC</strong></td><td><a href="https://stellar.expert/explorer/public/liquidity-pool/LBHNX3OH53ZBLF7D2X3PDH5YVA2WLDVIZOAB4QURPCYCJQ334KNQEYOC" target="_blank" rel="noopener noreferrer">LBHNX3...EYOC BTC POOL</a></td></tr>
-          </table>
+          <div class="pool-row">
+            <div><strong>eXCH / XLM</strong> <span class="m">&bull; LBOIY6...M6VU XLM POOL</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>eXCH / yXLM</strong> <span class="m">&bull; LBM3J3...ERT7 YXLM POOL</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBM3J3RIN2PX66UJTUDN7IGJBX7TDBAI5FWST3EMGCG7PR32RHCQERT7" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>eXCH / BTC</strong> <span class="m">&bull; LBHNX3...EYOC BTC POOL</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBHNX3OH53ZBLF7D2X3PDH5YVA2WLDVIZOAB4QURPCYCJQ334KNQEYOC" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
           <p class="m" style="margin:8px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
         </div>
       </details>
     </section>
   </div>
   <div class="c">
-    <section class="b bl">
-      <div class="m" style="font-size:.78em;font-weight:700;margin-bottom:6px">BANDLAB PROFILE</div>
-      <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
-      <div><strong>DOA FLOSS 💀🪽</strong></div>
-      <div class="m" style="font-size:.76em">Mobile Recording &amp; Distribution Studio</div>
-      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn">🎧 LISTEN ON BANDLAB</a>
-    </section>
     <section class="b">
       <details open>
         <summary>DOA FLOSS — BUSINESS</summary>
@@ -181,157 +200,164 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
 <footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
 
 <script>
-// Edit STOREFRONT_CONFIG to set your track prices (in XLM), memos, and FLAC / MP3 file paths in your repo
-const STOREFRONT_CONFIG = {
+// Edit REPO_SWAP_CONFIG to point to your uploaded MP3 and FLAC files in the GitHub repository
+const REPO_SWAP_CONFIG = {
   stellarAddress: document.body.dataset.stellarAccount || "GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM",
-  tracks: [
+  usdPricing: { mp3: 0.99, flac: 3.99 },
+  fallbackXlmUsd: 0.1223,
+  wallets: {
+    lobstr: { label: "GET LOBSTR WALLET", url: "https://lobstr.co" },
+    stellarx: { label: "GET STELLARX WALLET", url: "https://www.stellarx.com" }
+  },
+  repoFiles: [
     {
-      id: "drift-away",
-      title: "Drift Away",
-      release: "Cyberfloss",
-      memo: "DF-DRIFT-AWAY",
-      priceXlm: { flac: 50, mp3: 25 },
+      id: "repo-mp3",
+      label: "Repo Song Pack — MP3 ($0.99)",
+      memo: "DF-REPO-MP3",
       files: {
-        flac: "./audio/flac/drift-away.flac",
-        mp3: "./audio/mp3/drift-away.mp3"
+        mp3: "./repo-songs/doa-floss-song.mp3",
+        flac: "./repo-songs/doa-floss-song.flac"
       }
     },
     {
-      id: "imma-neva-stop",
-      title: "Imma Neva Stop",
-      release: "Cyberfloss",
-      memo: "DF-NEVA-STOP",
-      priceXlm: { flac: 50, mp3: 25 },
+      id: "repo-flac",
+      label: "Repo Song Pack — FLAC Master ($3.99)",
+      memo: "DF-REPO-FLAC",
       files: {
-        flac: "./audio/flac/imma-neva-stop.flac",
-        mp3: "./audio/mp3/imma-neva-stop.mp3"
-      }
-    },
-    {
-      id: "wrist-on-froze",
-      title: "Wrist on Froze",
-      release: "I Get Paper",
-      memo: "DF-WRIST-FROZE",
-      priceXlm: { flac: 60, mp3: 30 },
-      files: {
-        flac: "./audio/flac/wrist-on-froze.flac",
-        mp3: "./audio/mp3/wrist-on-froze.mp3"
-      }
-    },
-    {
-      id: "foh",
-      title: "FOH",
-      release: "Eclipse",
-      memo: "DF-FOH",
-      priceXlm: { flac: 60, mp3: 30 },
-      files: {
-        flac: "./audio/flac/foh.flac",
-        mp3: "./audio/mp3/foh.mp3"
+        mp3: "./repo-songs/doa-floss-master.mp3",
+        flac: "./repo-songs/doa-floss-master.flac"
       }
     }
   ]
 };
 
-(function initTrackSwap() {
-  const trackListEl = document.getElementById("trackList");
-  const selectEl = document.getElementById("trackSelect");
+(function initSingleBarSwap() {
+  const walletChoiceEl = document.getElementById("walletChoice");
+  const getWalletBtnEl = document.getElementById("getWalletBtn");
+  const selectEl = document.getElementById("repoFileSelect");
+  const liveXlmEl = document.getElementById("liveXlmAmt");
   const memoEl = document.getElementById("buyerMemo");
   const summaryEl = document.getElementById("swapSummary");
   const copyBtn = document.getElementById("copyPayBtn");
   const sepLinkEl = document.getElementById("stellarSepUrl");
-  const unlockBtn = document.getElementById("unlockBtn");
+  const swapSongsBtn = document.getElementById("swapSongsBtn");
   const statusEl = document.getElementById("swapStatus");
   const unlockPanelEl = document.getElementById("unlockPanel");
   const unlockedLabelEl = document.getElementById("unlockedLabel");
   const downloadLinkEl = document.getElementById("downloadLink");
+  const pillMp3 = document.getElementById("pillMp3");
+  const pillFlac = document.getElementById("pillFlac");
+
+  let xlmUsdRate = REPO_SWAP_CONFIG.fallbackXlmUsd;
+  let rateSource = "fallback";
 
   function getFormat() {
     const checked = document.querySelector('input[name="audioFmt"]:checked');
-    return checked ? checked.value : "flac";
+    return checked ? checked.value : "mp3";
   }
 
-  function getTrack() {
-    return STOREFRONT_CONFIG.tracks.find(t => t.id === selectEl.value) || STOREFRONT_CONFIG.tracks[0];
+  function getRepoItem() {
+    return REPO_SWAP_CONFIG.repoFiles.find(r => r.id === selectEl.value) || REPO_SWAP_CONFIG.repoFiles[0];
   }
 
-  function renderTrackCards() {
-    trackListEl.innerHTML = "";
-    STOREFRONT_CONFIG.tracks.forEach(t => {
-      const row = document.createElement("div");
-      row.className = "track-row";
-      row.innerHTML =
-        "<div>" +
-          "<div><strong>" + t.title + "</strong> <span class=\"m\">(" + t.release + ")</span></div>" +
-          "<div class=\"track-meta\">FLAC: <span class=\"g\">" + t.priceXlm.flac + " XLM</span> &bull; MP3: <span class=\"g\">" + t.priceXlm.mp3 + " XLM</span></div>" +
-        "</div>" +
-        "<button type=\"button\" class=\"btn btn-cyan\" style=\"margin-top:0\" data-pick=\"" + t.id + "\">SELECT TRACK</button>";
-      row.querySelector("button").addEventListener("click", () => {
-        selectEl.value = t.id;
-        syncSwapUI();
-        document.getElementById("swapBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-      trackListEl.appendChild(row);
-    });
+  function calcXlmAmount(fmt) {
+    return (REPO_SWAP_CONFIG.usdPricing[fmt] / xlmUsdRate).toFixed(4);
   }
 
   function populateSelect() {
     selectEl.innerHTML = "";
-    STOREFRONT_CONFIG.tracks.forEach(t => {
+    REPO_SWAP_CONFIG.repoFiles.forEach(item => {
       const opt = document.createElement("option");
-      opt.value = t.id;
-      opt.textContent = t.title + " (" + t.release + ")";
+      opt.value = item.id;
+      opt.textContent = item.label;
       selectEl.appendChild(opt);
     });
   }
 
-  function syncSwapUI() {
-    const track = getTrack();
+  function syncWalletLink() {
+    const w = REPO_SWAP_CONFIG.wallets[walletChoiceEl.value] || REPO_SWAP_CONFIG.wallets.lobstr;
+    getWalletBtnEl.href = w.url;
+    getWalletBtnEl.textContent = w.label;
+  }
+
+  function syncUI() {
+    syncWalletLink();
+    const item = getRepoItem();
     const fmt = getFormat();
-    const amount = track.priceXlm[fmt];
     const fmtUpper = fmt.toUpperCase();
-    memoEl.value = track.memo + "-" + fmtUpper;
+    const usd = REPO_SWAP_CONFIG.usdPricing[fmt].toFixed(2);
+    const xlmAmt = calcXlmAmount(fmt);
+
+    pillMp3.classList.toggle("active", fmt === "mp3");
+    pillFlac.classList.toggle("active", fmt === "flac");
+
+    liveXlmEl.value = xlmAmt + " XLM ($" + usd + ")";
+    memoEl.value = item.memo + "-" + fmtUpper;
+
     summaryEl.innerHTML =
-      "Send <strong>" + amount + " XLM</strong> for <strong>" + track.title + " [" + fmtUpper + "]</strong> to " +
-      "<span class=\"g\">" + STOREFRONT_CONFIG.stellarAddress + "</span> with memo <strong>" + memoEl.value + "</strong>.";
+      "Need XLM first? Use <strong>GET WALLET</strong> to grab a wallet and get XLM, then send <strong>" + xlmAmt + " XLM</strong> " +
+      "($" + usd + " @ $" + xlmUsdRate.toFixed(4) + "/XLM " + (rateSource === "live" ? "live rate" : "base rate") + ") " +
+      "with memo <strong>" + memoEl.value + "</strong> and hit <strong>SWAP FOR THE SONGS</strong> for the repo file.";
+
     sepLinkEl.href =
-      "web+stellar:pay?destination=" + encodeURIComponent(STOREFRONT_CONFIG.stellarAddress) +
-      "&amount=" + encodeURIComponent(String(amount)) +
+      "web+stellar:pay?destination=" + encodeURIComponent(REPO_SWAP_CONFIG.stellarAddress) +
+      "&amount=" + encodeURIComponent(xlmAmt) +
       "&memo=" + encodeURIComponent(memoEl.value);
+
     unlockPanelEl.classList.remove("open");
     statusEl.textContent = "";
   }
 
+  async function fetchLiveXlmRate() {
+    try {
+      const res = await fetch("https://api.coinbase.com/v2/exchange-rates?currency=XLM");
+      if (!res.ok) return;
+      const data = await res.json();
+      const usdStr = data && data.data && data.data.rates && data.data.rates.USD;
+      const parsed = parseFloat(usdStr);
+      if (parsed > 0) {
+        xlmUsdRate = parsed;
+        rateSource = "live";
+        syncUI();
+      }
+    } catch (_) {}
+  }
+
   copyBtn.addEventListener("click", async () => {
-    const track = getTrack();
-    const fmt = getFormat().toUpperCase();
-    const amount = track.priceXlm[getFormat()];
-    const text = "Track: " + track.title + " (" + fmt + ") | Amount: " + amount + " XLM | To: " + STOREFRONT_CONFIG.stellarAddress + " | Memo: " + memoEl.value;
+    const item = getRepoItem();
+    const fmt = getFormat();
+    const xlmAmt = calcXlmAmount(fmt);
+    const text =
+      item.label + " (" + fmt.toUpperCase() + ") | " + xlmAmt + " XLM | To: " +
+      REPO_SWAP_CONFIG.stellarAddress + " | Memo: " + memoEl.value;
     try {
       await navigator.clipboard.writeText(text);
-      statusEl.textContent = "Copied payment details to clipboard.";
+      statusEl.textContent = "Copied swap details to clipboard.";
     } catch (_) {
       statusEl.textContent = text;
     }
   });
 
-  unlockBtn.addEventListener("click", () => {
-    const track = getTrack();
+  swapSongsBtn.addEventListener("click", () => {
+    const item = getRepoItem();
     const fmt = getFormat();
     const fmtUpper = fmt.toUpperCase();
-    const fileUrl = track.files[fmt];
-    unlockedLabelEl.textContent = track.title + " — " + fmtUpper + " (" + track.priceXlm[fmt] + " XLM)";
-    downloadLinkEl.href = fileUrl;
-    downloadLinkEl.setAttribute("download", track.id + "." + fmt);
+    const xlmAmt = calcXlmAmount(fmt);
+    const repoFilePath = item.files[fmt];
+    unlockedLabelEl.textContent = item.label + " [" + fmtUpper + "] — " + xlmAmt + " XLM (" + repoFilePath + ")";
+    downloadLinkEl.href = repoFilePath;
+    downloadLinkEl.setAttribute("download", item.id + "." + fmt);
     unlockPanelEl.classList.add("open");
-    statusEl.textContent = fmtUpper + " download link unlocked for " + track.title + ".";
+    statusEl.textContent = "Swapped for repo " + fmtUpper + " file (" + xlmAmt + " XLM).";
   });
 
-  selectEl.addEventListener("change", syncSwapUI);
-  document.querySelectorAll('input[name="audioFmt"]').forEach(r => r.addEventListener("change", syncSwapUI));
+  walletChoiceEl.addEventListener("change", syncWalletLink);
+  selectEl.addEventListener("change", syncUI);
+  document.querySelectorAll('input[name="audioFmt"]').forEach(r => r.addEventListener("change", syncUI));
 
-  renderTrackCards();
   populateSelect();
-  syncSwapUI();
+  syncUI();
+  fetchLiveXlmRate();
 })();
 </script>
 </body>
