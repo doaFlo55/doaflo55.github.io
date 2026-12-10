@@ -3,56 +3,324 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Floss Integrations &amp; Securities LLC | Command Center</title>
+<title>Floss Integrations &amp; Securities LLC | Command Center — Cosmic Holiday Edition</title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Floss Integrations & Securities LLC","alternateName":"DOA Floss","url":"https://doaflo55.github.io","founder":{"@type":"Person","name":"Jesse Reynolds","alternateName":"DOA Floss"},"identifier":{"@type":"PropertyValue","propertyID":"Stellar Public Key","value":"GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM"},"sameAs":["https://www.bandlab.com/doa_floss","https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM"]}
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:#000;color:#fff;font:16px/1.5 'Courier New',monospace}
-.w{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:auto}
-.c{display:flex;flex-direction:column;gap:14px}
-.b{border:1px solid #333;padding:16px}
-summary{cursor:pointer;font-weight:700;list-style:none;padding:2px 0;font-size:1.05em}
-summary::-webkit-details-marker{display:none}
-:focus-visible{outline:1px solid #0ff;outline-offset:2px}
-.in{margin-top:12px;padding-top:12px;border-top:1px solid #222;font-size:.92em;color:#ddd}
-.top-header-box{padding:16px}
-.top-brand-title{text-align:center;font-size:.88em;letter-spacing:.08em;margin-bottom:10px}
-.k{word-break:break-all;padding:10px 12px;margin:0;border-left:3px solid #ffd700;background:#0a0a0a}
-.r{padding:10px 12px;margin:0 0 12px;border-left:3px solid #0ff;background:#091114}
-.inv{padding:10px 12px;margin:0 0 12px;border-left:3px solid #ffd700;background:#121006}
-table{width:100%;border-collapse:collapse}
-td,th{padding:7px 8px;border:1px solid #222;vertical-align:top;text-align:left}
-a{color:#0ff;text-decoration:none}
-ul{margin:6px 0 10px;padding-left:18px}
-.bl{border-color:#f34;text-align:center;padding:18px}
-.bl img{width:76px;height:76px;border-radius:50%;border:2px solid #f34;object-fit:cover;margin:0 auto 10px;display:block}
-.bl-name{margin-bottom:12px;font-size:1.08em}
-.btn{display:inline-block;margin-top:8px;padding:9px 14px;border:1px solid #f34;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer;letter-spacing:.03em}
-.btn:hover,.btn:focus-visible{background:#f34;color:#000}
-.btn-cyan{border-color:#0ff}
-.btn-cyan:hover,.btn-cyan:focus-visible{background:#0ff;color:#000}
-.pool-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;margin-top:10px;border:1px solid #222;background:#090909}
-.bottom-widget-box{max-width:760px;margin:14px auto 0;padding:12px;border:1px solid #222;background:#090909}
-.single-bar{margin-top:10px;padding:14px;border:1px solid #0ff;background:#071216;display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:14px;align-items:start}
-.bar-item{display:flex;flex-direction:column;gap:6px}
-.bar-item label{font-size:.82em;color:#aaa;letter-spacing:.04em}
-.bar-item select,.bar-item input{width:100%;padding:8px;background:#000;color:#fff;border:1px solid #333;font:inherit}
-.fmt-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fmt-pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px solid #333;background:#000;cursor:pointer;font-size:.9em;white-space:nowrap}
-.fmt-pill input{width:auto;margin:0}
-.fmt-pill.active{border-color:#ffd700;color:#ffd700}
-.bar-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px}
-.bar-actions .btn{margin-top:0}
-.live-strip{margin-top:10px;padding:10px 12px;border-left:3px solid #0ff;background:#091114;font-size:.92em}
-.unlock-panel{margin-top:10px;padding:10px 12px;border-left:3px solid #ffd700;background:#110f05;display:none}
-.unlock-panel.open{display:block}
-.status-msg{margin-top:8px;font-size:.86em;color:#ffd700;min-height:1.2em}
-.g{color:#ffd700}.m{color:#999}
-footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:center;font-size:.82em;color:#666}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes nebulaGlow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.7; }
+}
+body {
+  margin: 0;
+  padding: 12px;
+  background: #04020a radial-gradient(circle at 50% 20%, #0d0c24 0%, #05040f 60%, #010105 100%);
+  color: #fff;
+  font: 16px/1.5 'Courier New', monospace;
+  position: relative;
+  overflow-x: hidden;
+}
+/* Starry space background overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 60px 120px, #ffd700, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 150px 70px, #0ff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 280px 190px, #ff3366, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 320px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2.5px 2.5px at 450px 290px, #ffd700, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 580px 140px, #00ff88, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 700px 320px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 110px 420px, #0ff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 390px 480px, #ffd700, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 640px 520px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 220px 600px, #ff3366, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 800px 700px;
+  opacity: 0.75;
+  animation: starTwinkle 6s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Cosmic Holiday Nebula Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: -20%; left: -10%; right: -10%; bottom: -20%;
+  background: radial-gradient(circle at 30% 25%, rgba(13, 62, 38, 0.35) 0%, rgba(0,0,0,0) 50%),
+              radial-gradient(circle at 75% 15%, rgba(120, 10, 35, 0.35) 0%, rgba(0,0,0,0) 50%),
+              radial-gradient(circle at 50% 65%, rgba(20, 24, 70, 0.25) 0%, rgba(0,0,0,0) 60%);
+  animation: nebulaGlow 12s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+.w {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.c {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.b {
+  border: 1px solid #4a1f28;
+  background: rgba(10, 6, 18, 0.88);
+  padding: 18px;
+  box-shadow: 0 0 12px rgba(255, 30, 80, 0.12), inset 0 0 8px rgba(0, 255, 136, 0.05);
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+/* Christmas Festive Ornaments / Corners */
+.b::before {
+  content: "✨";
+  position: absolute;
+  top: -8px; right: 12px;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  padding: 2px 0;
+  font-size: 1.05em;
+  color: #00ffaa;
+  text-shadow: 0 0 8px rgba(0, 255, 170, 0.4);
+}
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 1px solid #0ff; outline-offset: 2px; }
+.in {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: .92em;
+  color: #eee;
+}
+.top-header-box {
+  border: 1px solid #ff2e51;
+  background: linear-gradient(135deg, rgba(35, 10, 20, 0.92) 0%, rgba(10, 6, 18, 0.92) 100%);
+  box-shadow: 0 0 16px rgba(255, 46, 81, 0.35);
+  text-align: center;
+}
+.top-brand-title {
+  font-size: .92em;
+  letter-spacing: .12em;
+  margin-bottom: 12px;
+  color: #ff3366;
+  text-shadow: 0 0 10px rgba(255, 51, 102, 0.6);
+  font-weight: bold;
+}
+.k {
+  word-break: break-all;
+  padding: 10px 12px;
+  margin: 0;
+  border-left: 3px solid #ffd700;
+  background: rgba(15, 12, 5, 0.9);
+  color: #ffd700;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+}
+.r {
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-left: 3px solid #00ffaa;
+  background: rgba(4, 18, 14, 0.85);
+}
+.inv {
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-left: 3px solid #ffd700;
+  background: rgba(22, 18, 6, 0.85);
+}
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 8px; border: 1px solid rgba(255, 255, 255, 0.15); vertical-align: top; text-align: left; }
+a { color: #00ffea; text-decoration: none; text-shadow: 0 0 6px rgba(0, 255, 234, 0.3); }
+a:hover { color: #ffd700; text-decoration: underline; }
+ul { margin: 6px 0 10px; padding-left: 18px; }
+.bl {
+  border: 1px solid #ff2e51;
+  background: linear-gradient(135deg, rgba(40, 10, 20, 0.9) 0%, rgba(12, 6, 18, 0.95) 100%);
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(255, 46, 81, 0.25);
+}
+.bl img {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 3px solid #ff2e51;
+  box-shadow: 0 0 12px rgba(255, 46, 81, 0.6);
+  object-fit: cover;
+  margin: 0 auto 12px;
+  display: block;
+}
+.bl-name {
+  margin-bottom: 14px;
+  font-size: 1.1em;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: 1px solid #ff2e51;
+  background: rgba(30, 5, 12, 0.85);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .04em;
+  text-shadow: 0 0 6px rgba(255, 46, 81, 0.5);
+  box-shadow: 0 0 8px rgba(255, 46, 81, 0.2);
+}
+.btn:hover, .btn:focus-visible {
+  background: #ff2e51;
+  color: #000;
+  text-shadow: none;
+  box-shadow: 0 0 14px rgba(255, 46, 81, 0.6);
+}
+.btn-cyan {
+  border-color: #00ffaa;
+  background: rgba(2, 24, 16, 0.85);
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0, 255, 170, 0.5);
+}
+.btn-cyan:hover, .btn-cyan:focus-visible {
+  background: #00ffaa;
+  color: #000;
+  text-shadow: none;
+  box-shadow: 0 0 14px rgba(0, 255, 170, 0.6);
+}
+.pool-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid rgba(0, 255, 170, 0.25);
+  background: rgba(5, 18, 12, 0.8);
+}
+.bottom-widget-box {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 14px;
+  border: 1px solid #ff2e51;
+  background: rgba(8, 4, 14, 0.92);
+  box-shadow: 0 0 14px rgba(255, 46, 81, 0.2);
+}
+.single-bar {
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid #00ffaa;
+  background: linear-gradient(135deg, rgba(4, 22, 16, 0.95) 0%, rgba(8, 6, 18, 0.95) 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: start;
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.25);
+}
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bar-item label {
+  font-size: .82em;
+  color: #00ffaa;
+  letter-spacing: .06em;
+  font-weight: bold;
+}
+.bar-item select, .bar-item input {
+  width: 100%;
+  padding: 8px;
+  background: #05030a;
+  color: #fff;
+  border: 1px solid #00aa77;
+  font: inherit;
+}
+.fmt-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.fmt-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #ff2e51;
+  background: #050208;
+  cursor: pointer;
+  font-size: .9em;
+  white-space: nowrap;
+}
+.fmt-pill input { width: auto; margin: 0; }
+.fmt-pill.active {
+  border-color: #ffd700;
+  color: #ffd700;
+  background: rgba(35, 28, 5, 0.8);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+.bar-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.bar-actions .btn { margin-top: 0; }
+.live-strip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid #00ffaa;
+  background: rgba(4, 18, 14, 0.85);
+  font-size: .92em;
+}
+.unlock-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid #ffd700;
+  background: rgba(22, 18, 5, 0.85);
+  display: none;
+}
+.unlock-panel.open { display: block; }
+.status-msg {
+  margin-top: 8px;
+  font-size: .86em;
+  color: #ffd700;
+  min-height: 1.2em;
+}
+.g { color: #ffd700; text-shadow: 0 0 6px rgba(255, 215, 0, 0.3); }
+.m { color: #aaa; }
+footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: .82em;
+  color: #888;
+}
 @media(max-width:640px){
-  .single-bar{grid-template-columns:1fr}
+  .single-bar { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -60,20 +328,20 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
 <div class="w">
   <div class="c">
     <section class="b top-header-box">
-      <div class="m top-brand-title">FLOSS INTEGRATIONS &amp; SECURITIES LLC</div>
+      <div class="top-brand-title">🌌❄️ FLOSS INTEGRATIONS &amp; SECURITIES LLC ❄️🌌</div>
       <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
     </section>
 
     <section class="b bl">
-      <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px">BANDLAB PROFILE</div>
+      <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
       <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
-      <div class="bl-name"><strong>DOA FLOSS 💀🪽</strong></div>
+      <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
       <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
     </section>
 
-    <section class="b">
+    <section class="b" style="border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.15)">
       <details open>
-        <summary>XLM Wallet &amp; Repo Song Swap (MP3 $0.99 / FLAC $3.99)</summary>
+        <summary>🌟 XLM Wallet &amp; Repo Song Swap (MP3 $0.99 / FLAC $3.99) 🌟</summary>
         <div class="in">
           <div class="single-bar" id="swapBar">
             <div class="bar-item">
@@ -120,7 +388,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
 
     <section class="b">
       <details open>
-        <summary>Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold)</summary>
+        <summary>🌌 Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold) 🌌</summary>
         <div class="in">
           <div class="pool-row">
             <div><strong>ACTIVE POOL 1</strong> <span class="m">&bull; LBTADT...SSWKK</span></div>
@@ -146,7 +414,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
   <div class="c">
     <section class="b">
       <details open>
-        <summary>DOA FLOSS — BUSINESS</summary>
+        <summary>💼 DOA FLOSS — BUSINESS</summary>
         <div class="in">
           <p style="margin-top:0"><strong>Entity:</strong> Floss Integrations &amp; Securities LLC (Holding Entity; distinct from unestablished DBA Floss Innovations &amp; Accounting LLC) &bull; <strong>Brand:</strong> DOA Floss<br><strong>Principal &amp; Base:</strong> Jesse Reynolds &bull; Ladson, SC</p>
           <div class="r">
@@ -173,7 +441,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
     </section>
     <section class="b">
       <details open>
-        <summary>TEAM &amp; NETWORKS</summary>
+        <summary>🤝 TEAM &amp; NETWORKS</summary>
         <div class="in">
           <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators; no W-2 payroll.</p>
           <strong>Roster &amp; Artists</strong>
@@ -197,7 +465,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
     </section>
     <section class="b">
       <details>
-        <summary>WORTH &amp; ASSETS</summary>
+        <summary>💎 WORTH &amp; ASSETS</summary>
         <div class="in">
           <p class="g" style="margin-top:0"><strong>Net Worth:</strong> Internal / Unaudited — Public Net Worth Not Published</p>
           <ul style="margin-bottom:0">
