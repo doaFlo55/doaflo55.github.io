@@ -34,7 +34,7 @@ ul{margin:6px 0 10px;padding-left:18px}
 .btn-cyan{border-color:#0ff}
 .btn-cyan:hover,.btn-cyan:focus-visible{background:#0ff;color:#000}
 .pool-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;margin-top:10px;border:1px solid #222;background:#090909}
-.widget-wrap{margin-top:14px;padding:10px;border:1px solid #222;background:#090909}
+.bottom-widget-box{max-width:1280px;margin:14px auto 0;padding:12px;border:1px solid #222;background:#090909}
 .single-bar{margin-top:10px;padding:14px;border:1px solid #0ff;background:#071216;display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:14px;align-items:start}
 .bar-item{display:flex;flex-direction:column;gap:6px}
 .bar-item label{font-size:.76em;color:#aaa;letter-spacing:.04em}
@@ -43,7 +43,7 @@ ul{margin:6px 0 10px;padding-left:18px}
 .fmt-pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px solid #333;background:#000;cursor:pointer;font-size:.86em;white-space:nowrap}
 .fmt-pill input{width:auto;margin:0}
 .fmt-pill.active{border-color:#ffd700;color:#ffd700}
-.bar-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+.bar-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px}
 .bar-actions .btn{margin-top:0}
 .live-strip{margin-top:10px;padding:10px 12px;border-left:3px solid #0ff;background:#091114;font-size:.88em}
 .unlock-panel{margin-top:10px;padding:10px 12px;border-left:3px solid #ffd700;background:#110f05;display:none}
@@ -83,7 +83,6 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
                 <option value="lobstr" selected>LOBSTR (Stellar Wallet)</option>
                 <option value="stellarx">StellarX (Stellar DEX)</option>
               </select>
-              <a id="getWalletBtn" href="https://lobstr.co" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="margin-top:2px;text-align:center">GET WALLET</a>
             </div>
             <div class="bar-item">
               <label>FORMAT (MARKET RATE)</label>
@@ -99,6 +98,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
               <input id="buyerMemo" type="text" readonly>
             </div>
             <div class="bar-actions">
+              <a id="getWalletBtn" href="https://lobstr.co" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">GET WALLET</a>
               <a id="stellarSepUrl" href="#" class="btn">PAY XLM</a>
               <button type="button" id="swapSongsBtn" class="btn btn-cyan">SWAP FOR THE SONGS</button>
               <button type="button" id="copyPayBtn" class="btn btn-cyan">COPY</button>
@@ -138,9 +138,6 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
           <div class="pool-row">
             <div><strong>ACTIVE POOL 4 (eXCH / XLM)</strong> <span class="m">&bull; LBOIY6...TM6VU</span></div>
             <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <div class="widget-wrap">
-            <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
           </div>
           <p class="m" style="margin:10px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
         </div>
@@ -213,6 +210,11 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:
     </section>
   </div>
 </div>
+
+<div class="bottom-widget-box" id="bottomBalancesWidget">
+  <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
+</div>
+
 <footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
 
 <script>
