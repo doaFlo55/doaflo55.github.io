@@ -9,58 +9,67 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:10px;background:#000;color:#fff;font:14px/1.4 'Courier New',monospace}
-.w{display:grid;grid-template-columns:2fr 1fr;gap:10px;max-width:1280px;margin:auto}
-.c{display:flex;flex-direction:column;gap:10px}
-.b{border:1px solid #333;padding:12px}
-summary{cursor:pointer;font-weight:700;list-style:none}
+body{margin:0;padding:12px;background:#000;color:#fff;font:14px/1.45 'Courier New',monospace}
+.w{display:grid;grid-template-columns:2fr 1fr;gap:14px;max-width:1280px;margin:auto}
+.c{display:flex;flex-direction:column;gap:14px}
+.b{border:1px solid #333;padding:16px}
+summary{cursor:pointer;font-weight:700;list-style:none;padding:2px 0}
 summary::-webkit-details-marker{display:none}
 :focus-visible{outline:1px solid #0ff;outline-offset:2px}
-.in{margin-top:8px;padding-top:8px;border-top:1px solid #222;font-size:.88em;color:#ddd}
-.k{word-break:break-all;padding:8px;margin:8px 0 0;border-left:3px solid #ffd700;background:#0a0a0a}
-.r{padding:8px;margin:0 0 10px;border-left:3px solid #0ff;background:#091114}
-.inv{padding:8px;margin:0 0 10px;border-left:3px solid #ffd700;background:#121006}
+.in{margin-top:12px;padding-top:12px;border-top:1px solid #222;font-size:.88em;color:#ddd}
+.top-header-box{padding:16px}
+.top-brand-title{text-align:center;font-size:.84em;letter-spacing:.08em;margin-bottom:10px}
+.k{word-break:break-all;padding:10px 12px;margin:0;border-left:3px solid #ffd700;background:#0a0a0a}
+.r{padding:10px 12px;margin:0 0 12px;border-left:3px solid #0ff;background:#091114}
+.inv{padding:10px 12px;margin:0 0 12px;border-left:3px solid #ffd700;background:#121006}
 table{width:100%;border-collapse:collapse}
-td,th{padding:6px;border:1px solid #222;vertical-align:top;text-align:left}
+td,th{padding:7px 8px;border:1px solid #222;vertical-align:top;text-align:left}
 a{color:#0ff;text-decoration:none}
-ul{margin:4px 0 8px;padding-left:16px}
-.bl{border-color:#f34;text-align:center}
-.bl img{width:72px;height:72px;border-radius:50%;border:2px solid #f34;object-fit:cover;margin:0 auto 6px;display:block}
-.btn{display:inline-block;margin-top:8px;padding:8px 10px;border:1px solid #f34;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+ul{margin:6px 0 10px;padding-left:18px}
+.bl{border-color:#f34;text-align:center;padding:18px}
+.bl img{width:76px;height:76px;border-radius:50%;border:2px solid #f34;object-fit:cover;margin:0 auto 10px;display:block}
+.bl-name{margin-bottom:12px;font-size:1.02em}
+.btn{display:inline-block;margin-top:8px;padding:9px 14px;border:1px solid #f34;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer;letter-spacing:.03em}
 .btn:hover,.btn:focus-visible{background:#f34;color:#000}
 .btn-cyan{border-color:#0ff}
 .btn-cyan:hover,.btn-cyan:focus-visible{background:#0ff;color:#000}
-.pool-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px;margin-top:8px;border:1px solid #222;background:#090909}
-.single-bar{margin-top:10px;padding:10px;border:1px solid #0ff;background:#071216;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
-.bar-item{display:flex;flex-direction:column;gap:3px;min-width:130px;flex:1}
-.bar-item label{font-size:.76em;color:#aaa}
-.bar-item select,.bar-item input{width:100%;padding:6px;background:#000;color:#fff;border:1px solid #333;font:inherit}
-.fmt-pills{display:flex;gap:4px}
-.fmt-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 8px;border:1px solid #333;background:#000;cursor:pointer;font-size:.86em;white-space:nowrap}
+.pool-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;margin-top:10px;border:1px solid #222;background:#090909}
+.widget-wrap{margin-top:14px;padding:10px;border:1px solid #222;background:#090909}
+.single-bar{margin-top:10px;padding:14px;border:1px solid #0ff;background:#071216;display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:14px;align-items:start}
+.bar-item{display:flex;flex-direction:column;gap:6px}
+.bar-item label{font-size:.76em;color:#aaa;letter-spacing:.04em}
+.bar-item select,.bar-item input{width:100%;padding:8px;background:#000;color:#fff;border:1px solid #333;font:inherit}
+.fmt-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fmt-pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px solid #333;background:#000;cursor:pointer;font-size:.86em;white-space:nowrap}
 .fmt-pill input{width:auto;margin:0}
 .fmt-pill.active{border-color:#ffd700;color:#ffd700}
-.live-strip{margin-top:8px;padding:8px;border-left:3px solid #0ff;background:#091114;font-size:.88em}
-.unlock-panel{margin-top:8px;padding:8px;border-left:3px solid #ffd700;background:#110f05;display:none}
+.bar-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+.bar-actions .btn{margin-top:0}
+.live-strip{margin-top:10px;padding:10px 12px;border-left:3px solid #0ff;background:#091114;font-size:.88em}
+.unlock-panel{margin-top:10px;padding:10px 12px;border-left:3px solid #ffd700;background:#110f05;display:none}
 .unlock-panel.open{display:block}
-.status-msg{margin-top:6px;font-size:.82em;color:#ffd700;min-height:1.2em}
+.status-msg{margin-top:8px;font-size:.82em;color:#ffd700;min-height:1.2em}
 .g{color:#ffd700}.m{color:#999}
-footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:center;font-size:.76em;color:#666}
-@media(max-width:860px){.w{grid-template-columns:1fr}}
+footer{margin-top:18px;padding-top:12px;border-top:1px solid #1a1a1a;text-align:center;font-size:.76em;color:#666}
+@media(max-width:860px){
+  .w{grid-template-columns:1fr}
+  .single-bar{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body data-stellar-account="GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM">
 <div class="w">
   <div class="c">
-    <section class="b">
-      <div class="m" style="text-align:center;font-size:.8em">FLOSS INTEGRATIONS &amp; SECURITIES LLC</div>
+    <section class="b top-header-box">
+      <div class="m top-brand-title">FLOSS INTEGRATIONS &amp; SECURITIES LLC</div>
       <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
     </section>
 
     <section class="b bl">
-      <div class="m" style="font-size:.78em;font-weight:700;margin-bottom:6px">BANDLAB PROFILE</div>
+      <div class="m" style="font-size:.78em;font-weight:700;letter-spacing:.06em;margin-bottom:10px">BANDLAB PROFILE</div>
       <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
-      <div><strong>DOA FLOSS 💀🪽</strong></div>
-      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn">🎧 LISTEN ON BANDLAB</a>
+      <div class="bl-name"><strong>DOA FLOSS 💀🪽</strong></div>
+      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
     </section>
 
     <section class="b">
@@ -68,31 +77,31 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
         <summary>XLM Wallet &amp; Repo Song Swap (MP3 $0.99 / FLAC $3.99)</summary>
         <div class="in">
           <div class="single-bar" id="swapBar">
-            <div class="bar-item" style="flex:1.2">
+            <div class="bar-item">
               <label for="walletChoice">GET XLM WALLET</label>
               <select id="walletChoice">
                 <option value="lobstr" selected>LOBSTR (Stellar Wallet)</option>
                 <option value="stellarx">StellarX (Stellar DEX)</option>
               </select>
-              <a id="getWalletBtn" href="https://lobstr.co" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="margin-top:6px;text-align:center">GET WALLET</a>
+              <a id="getWalletBtn" href="https://lobstr.co" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="margin-top:2px;text-align:center">GET WALLET</a>
             </div>
-            <div class="bar-item" style="flex:1.3">
+            <div class="bar-item">
               <label>FORMAT (MARKET RATE)</label>
               <div class="fmt-pills">
                 <label class="fmt-pill active" id="pillMp3"><input type="radio" name="audioFmt" value="mp3" checked> MP3 $0.99</label>
                 <label class="fmt-pill" id="pillFlac"><input type="radio" name="audioFmt" value="flac"> FLAC $3.99</label>
               </div>
-              <input id="liveXlmAmt" type="text" readonly style="margin-top:6px">
+              <input id="liveXlmAmt" type="text" readonly>
             </div>
-            <div class="bar-item" style="flex:1.4">
+            <div class="bar-item">
               <label for="repoFileSelect">REPO SONG FILE</label>
               <select id="repoFileSelect"></select>
-              <input id="buyerMemo" type="text" readonly style="margin-top:6px">
+              <input id="buyerMemo" type="text" readonly>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <a id="stellarSepUrl" href="#" class="btn" style="margin-top:0">PAY XLM</a>
-              <button type="button" id="swapSongsBtn" class="btn btn-cyan" style="margin-top:0">SWAP FOR THE SONGS</button>
-              <button type="button" id="copyPayBtn" class="btn btn-cyan" style="margin-top:0">COPY</button>
+            <div class="bar-actions">
+              <a id="stellarSepUrl" href="#" class="btn">PAY XLM</a>
+              <button type="button" id="swapSongsBtn" class="btn btn-cyan">SWAP FOR THE SONGS</button>
+              <button type="button" id="copyPayBtn" class="btn btn-cyan">COPY</button>
             </div>
           </div>
 
@@ -101,7 +110,7 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
 
           <div class="unlock-panel" id="unlockPanel">
             <div><strong>REPO SONG READY:</strong> <span id="unlockedLabel"></span></div>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
               <a id="downloadLink" href="#" download class="btn" style="margin-top:0">DOWNLOAD REPO FILE</a>
               <a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">Check StellarExpert</a>
             </div>
@@ -115,18 +124,25 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
         <summary>Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold)</summary>
         <div class="in">
           <div class="pool-row">
-            <div><strong>eXCH / XLM</strong> <span class="m">&bull; LBOIY6...M6VU XLM POOL</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+            <div><strong>ACTIVE POOL 1</strong> <span class="m">&bull; LBTADT...SSWKK</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBTADT73OWW5YQ7EUTEQPYYVPECIDH6RI4H72XNE7OOWME6JEEASSWKK" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
           </div>
           <div class="pool-row">
-            <div><strong>eXCH / yXLM</strong> <span class="m">&bull; LBM3J3...ERT7 YXLM POOL</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBM3J3RIN2PX66UJTUDN7IGJBX7TDBAI5FWST3EMGCG7PR32RHCQERT7" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <div class="pool-row">
-            <div><strong>eXCH / BTC</strong> <span class="m">&bull; LBHNX3...EYOC BTC POOL</span></div>
+            <div><strong>ACTIVE POOL 2 (eXCH / BTC)</strong> <span class="m">&bull; LBHNX3...EYOC</span></div>
             <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBHNX3OH53ZBLF7D2X3PDH5YVA2WLDVIZOAB4QURPCYCJQ334KNQEYOC" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
           </div>
-          <p class="m" style="margin:8px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 3</strong> <span class="m">&bull; LDCYE7...45SM3</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LDCYE7RKVJM56YWT67FQWZEXS4F3C2EWJ552KS2QOTHI6A4YZ7A45SM3" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 4 (eXCH / XLM)</strong> <span class="m">&bull; LBOIY6...TM6VU</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="widget-wrap">
+            <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/summary/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
+          </div>
+          <p class="m" style="margin:10px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
         </div>
       </details>
     </section>
@@ -140,7 +156,7 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
           <div class="r">
             <div><strong>Personal &amp; Business Lane ($250 to $50,000)</strong></div>
             <div class="m" style="font-size:.88em">Applies on both a personal and business level. Accepted in any currency: cash, crypto, wire transfers, Venmo, or PayPal. Response tightens from 5 business days at $250 down to 5 minutes at $50,000.</div>
-            <table style="margin-top:6px">
+            <table style="margin-top:8px">
               <tr><td><strong>$250 Floor</strong></td><td>5 business days response window</td></tr>
               <tr><td><strong>$250 to $50,000 Ladder</strong></td><td>Stepped scaling (+$20, +$50, +$100, +$500, +$1,000, and equal top-end increments) with progressively faster response times</td></tr>
               <tr><td><strong>$50,000 Tier</strong></td><td>5-minute response window</td></tr>
