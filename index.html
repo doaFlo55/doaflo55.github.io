@@ -21,13 +21,26 @@ summary::-webkit-details-marker{display:none}
 .r{padding:8px;margin:0 0 10px;border-left:3px solid #0ff;background:#091114}
 .inv{padding:8px;margin:0 0 10px;border-left:3px solid #ffd700;background:#121006}
 table{width:100%;border-collapse:collapse}
-td{padding:6px;border:1px solid #222;vertical-align:top}
+td,th{padding:6px;border:1px solid #222;vertical-align:top;text-align:left}
 a{color:#0ff;text-decoration:none}
 ul{margin:4px 0 8px;padding-left:16px}
 .bl{border-color:#f34;text-align:center}
 .bl img{width:72px;height:72px;border-radius:50%;border:2px solid #f34;object-fit:cover;margin:0 auto 6px;display:block}
-.btn{display:block;margin-top:8px;padding:8px;border:1px solid #f34;color:#fff;font-weight:700}
-.btn:hover{background:#f34;color:#000}
+.btn{display:inline-block;margin-top:8px;padding:8px 10px;border:1px solid #f34;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:#f34;color:#000}
+.btn-cyan{border-color:#0ff}
+.btn-cyan:hover,.btn-cyan:focus-visible{background:#0ff;color:#000}
+.track-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px;margin-top:8px;border:1px solid #222;background:#090909}
+.track-meta{font-size:.85em;color:#aaa}
+.swap-box{margin-top:10px;padding:10px;border:1px solid #0ff;background:#071216}
+.field{margin-bottom:8px}
+.field label{display:block;font-size:.8em;color:#ccc;margin-bottom:3px}
+.field input,.field select{width:100%;padding:6px;background:#000;color:#fff;border:1px solid #333;font:inherit}
+.fmt-group{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.fmt-group label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:.9em}
+.unlock-panel{margin-top:10px;padding:10px;border-left:3px solid #ffd700;background:#110f05;display:none}
+.unlock-panel.open{display:block}
+.status-msg{margin-top:6px;font-size:.82em;color:#ffd700;min-height:1.2em}
 .g{color:#ffd700}.m{color:#999}
 footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:center;font-size:.76em;color:#666}
 @media(max-width:860px){.w{grid-template-columns:1fr}}
@@ -39,6 +52,45 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
     <section class="b">
       <div class="m" style="text-align:center;font-size:.8em">FLOSS INTEGRATIONS &amp; SECURITIES LLC</div>
       <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
+      <details open>
+        <summary>XLM Track Swap &amp; Format Unlock (FLAC / MP3)</summary>
+        <div class="in">
+          <p style="margin-top:0" class="m">Select a track and format (<strong>FLAC</strong> lossless or <strong>MP3</strong>), send the exact <strong>XLM</strong> amount to the Stellar account above with the track memo, then unlock the file download.</p>
+          <div id="trackList"></div>
+          <div class="swap-box" id="swapBox">
+            <div style="font-weight:700;color:#0ff;margin-bottom:6px">CUSTOM XLM TRACK SWAP</div>
+            <div class="field">
+              <label for="trackSelect">Track</label>
+              <select id="trackSelect"></select>
+            </div>
+            <div class="field">
+              <label>Format</label>
+              <div class="fmt-group">
+                <label><input type="radio" name="audioFmt" value="flac" checked> FLAC (.flac)</label>
+                <label><input type="radio" name="audioFmt" value="mp3"> MP3 (.mp3)</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="buyerMemo">Memo / Reference (included in payment summary)</label>
+              <input id="buyerMemo" type="text" readonly>
+            </div>
+            <div id="swapSummary" style="margin:8px 0;font-size:.9em"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" id="copyPayBtn" class="btn btn-cyan" style="margin-top:0">COPY XLM + ADDRESS</button>
+              <a id="stellarSepUrl" href="#" class="btn" style="margin-top:0">OPEN WALLET LINK</a>
+              <button type="button" id="unlockBtn" class="btn btn-cyan" style="margin-top:0">I SENT XLM — UNLOCK FILE</button>
+            </div>
+            <div class="status-msg" id="swapStatus" role="status" aria-live="polite"></div>
+            <div class="unlock-panel" id="unlockPanel">
+              <div><strong>UNLOCKED DOWNLOAD:</strong> <span id="unlockedLabel"></span></div>
+              <p class="m" style="margin:6px 0 8px">Verify settlement on <a id="explorerCheck" href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">StellarExpert</a> before distributing files.</p>
+              <a id="downloadLink" href="#" download class="btn" style="margin-top:0">DOWNLOAD SELECTED FILE</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section class="b">
       <details open>
         <summary>Active Liquidity Pools 
           (swap XLM/BTC/yXLM for eXCH and hold)</summary>
@@ -127,5 +179,160 @@ footer{margin-top:16px;padding-top:10px;border-top:1px solid #1a1a1a;text-align:
   </div>
 </div>
 <footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
+
+<script>
+// Edit STOREFRONT_CONFIG to set your track prices (in XLM), memos, and FLAC / MP3 file paths in your repo
+const STOREFRONT_CONFIG = {
+  stellarAddress: document.body.dataset.stellarAccount || "GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM",
+  tracks: [
+    {
+      id: "drift-away",
+      title: "Drift Away",
+      release: "Cyberfloss",
+      memo: "DF-DRIFT-AWAY",
+      priceXlm: { flac: 50, mp3: 25 },
+      files: {
+        flac: "./audio/flac/drift-away.flac",
+        mp3: "./audio/mp3/drift-away.mp3"
+      }
+    },
+    {
+      id: "imma-neva-stop",
+      title: "Imma Neva Stop",
+      release: "Cyberfloss",
+      memo: "DF-NEVA-STOP",
+      priceXlm: { flac: 50, mp3: 25 },
+      files: {
+        flac: "./audio/flac/imma-neva-stop.flac",
+        mp3: "./audio/mp3/imma-neva-stop.mp3"
+      }
+    },
+    {
+      id: "wrist-on-froze",
+      title: "Wrist on Froze",
+      release: "I Get Paper",
+      memo: "DF-WRIST-FROZE",
+      priceXlm: { flac: 60, mp3: 30 },
+      files: {
+        flac: "./audio/flac/wrist-on-froze.flac",
+        mp3: "./audio/mp3/wrist-on-froze.mp3"
+      }
+    },
+    {
+      id: "foh",
+      title: "FOH",
+      release: "Eclipse",
+      memo: "DF-FOH",
+      priceXlm: { flac: 60, mp3: 30 },
+      files: {
+        flac: "./audio/flac/foh.flac",
+        mp3: "./audio/mp3/foh.mp3"
+      }
+    }
+  ]
+};
+
+(function initTrackSwap() {
+  const trackListEl = document.getElementById("trackList");
+  const selectEl = document.getElementById("trackSelect");
+  const memoEl = document.getElementById("buyerMemo");
+  const summaryEl = document.getElementById("swapSummary");
+  const copyBtn = document.getElementById("copyPayBtn");
+  const sepLinkEl = document.getElementById("stellarSepUrl");
+  const unlockBtn = document.getElementById("unlockBtn");
+  const statusEl = document.getElementById("swapStatus");
+  const unlockPanelEl = document.getElementById("unlockPanel");
+  const unlockedLabelEl = document.getElementById("unlockedLabel");
+  const downloadLinkEl = document.getElementById("downloadLink");
+
+  function getFormat() {
+    const checked = document.querySelector('input[name="audioFmt"]:checked');
+    return checked ? checked.value : "flac";
+  }
+
+  function getTrack() {
+    return STOREFRONT_CONFIG.tracks.find(t => t.id === selectEl.value) || STOREFRONT_CONFIG.tracks[0];
+  }
+
+  function renderTrackCards() {
+    trackListEl.innerHTML = "";
+    STOREFRONT_CONFIG.tracks.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "track-row";
+      row.innerHTML =
+        "<div>" +
+          "<div><strong>" + t.title + "</strong> <span class=\"m\">(" + t.release + ")</span></div>" +
+          "<div class=\"track-meta\">FLAC: <span class=\"g\">" + t.priceXlm.flac + " XLM</span> &bull; MP3: <span class=\"g\">" + t.priceXlm.mp3 + " XLM</span></div>" +
+        "</div>" +
+        "<button type=\"button\" class=\"btn btn-cyan\" style=\"margin-top:0\" data-pick=\"" + t.id + "\">SELECT TRACK</button>";
+      row.querySelector("button").addEventListener("click", () => {
+        selectEl.value = t.id;
+        syncSwapUI();
+        document.getElementById("swapBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      trackListEl.appendChild(row);
+    });
+  }
+
+  function populateSelect() {
+    selectEl.innerHTML = "";
+    STOREFRONT_CONFIG.tracks.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.title + " (" + t.release + ")";
+      selectEl.appendChild(opt);
+    });
+  }
+
+  function syncSwapUI() {
+    const track = getTrack();
+    const fmt = getFormat();
+    const amount = track.priceXlm[fmt];
+    const fmtUpper = fmt.toUpperCase();
+    memoEl.value = track.memo + "-" + fmtUpper;
+    summaryEl.innerHTML =
+      "Send <strong>" + amount + " XLM</strong> for <strong>" + track.title + " [" + fmtUpper + "]</strong> to " +
+      "<span class=\"g\">" + STOREFRONT_CONFIG.stellarAddress + "</span> with memo <strong>" + memoEl.value + "</strong>.";
+    sepLinkEl.href =
+      "web+stellar:pay?destination=" + encodeURIComponent(STOREFRONT_CONFIG.stellarAddress) +
+      "&amount=" + encodeURIComponent(String(amount)) +
+      "&memo=" + encodeURIComponent(memoEl.value);
+    unlockPanelEl.classList.remove("open");
+    statusEl.textContent = "";
+  }
+
+  copyBtn.addEventListener("click", async () => {
+    const track = getTrack();
+    const fmt = getFormat().toUpperCase();
+    const amount = track.priceXlm[getFormat()];
+    const text = "Track: " + track.title + " (" + fmt + ") | Amount: " + amount + " XLM | To: " + STOREFRONT_CONFIG.stellarAddress + " | Memo: " + memoEl.value;
+    try {
+      await navigator.clipboard.writeText(text);
+      statusEl.textContent = "Copied payment details to clipboard.";
+    } catch (_) {
+      statusEl.textContent = text;
+    }
+  });
+
+  unlockBtn.addEventListener("click", () => {
+    const track = getTrack();
+    const fmt = getFormat();
+    const fmtUpper = fmt.toUpperCase();
+    const fileUrl = track.files[fmt];
+    unlockedLabelEl.textContent = track.title + " — " + fmtUpper + " (" + track.priceXlm[fmt] + " XLM)";
+    downloadLinkEl.href = fileUrl;
+    downloadLinkEl.setAttribute("download", track.id + "." + fmt);
+    unlockPanelEl.classList.add("open");
+    statusEl.textContent = fmtUpper + " download link unlocked for " + track.title + ".";
+  });
+
+  selectEl.addEventListener("change", syncSwapUI);
+  document.querySelectorAll('input[name="audioFmt"]').forEach(r => r.addEventListener("change", syncSwapUI));
+
+  renderTrackCards();
+  populateSelect();
+  syncSwapUI();
+})();
+</script>
 </body>
 </html>
