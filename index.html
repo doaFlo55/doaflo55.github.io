@@ -137,11 +137,10 @@ a { color: #00ffea; text-decoration: none; text-shadow: 0 0 6px rgba(0, 255, 234
 a:hover { color: #ffd700; text-decoration: underline; }
 ul { margin: 6px 0 10px; padding-left: 18px; }
 .bl {
-  border: 1px solid #ff2e51;
-  background: linear-gradient(135deg, rgba(40, 10, 20, 0.9) 0%, rgba(12, 6, 18, 0.95) 100%);
+  border-top: 1px solid rgba(255, 46, 81, 0.45);
+  margin-top: 16px;
+  padding-top: 16px;
   text-align: center;
-  padding: 20px;
-  box-shadow: 0 0 20px rgba(255, 46, 81, 0.25);
 }
 .bl img {
   width: 82px;
@@ -336,7 +335,7 @@ footer {
       </details>
     </section>
     <section class="b">
-      <details open>
+      <details>
         <summary>🤝 TEAM &amp; NETWORKS</summary>
         <div class="in">
           <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators.</p>
@@ -360,7 +359,7 @@ footer {
       </details>
     </section>
     <section class="b" style="border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.15)">
-      <details open>
+      <details>
         <summary>🎵 INDEPENDENT CATALOG ($1.00 EACH — PAYPAL BUSINESS)</summary>
         <div class="in" style="text-align:center">
           <p class="m" style="margin-top:0">Pay $1.00 via PayPal Business, submit your email, and receive a secure delivery link after verification (1&ndash;422).</p>
@@ -374,11 +373,17 @@ footer {
             <p class="m" id="catalogMeta" style="margin:0 0 8px;font-size:.82em"></p>
             <ul id="catalogList" class="catalog-list"></ul>
           </div>
+          <div class="bl">
+            <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
+            <img src="./1946.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
+            <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
+            <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
+          </div>
         </div>
       </details>
     </section>
     <section class="b">
-      <details open>
+      <details>
         <summary>💼 DOA FLOSS — BUSINESS</summary>
         <div class="in">
           <p style="margin-top:0"><strong>Entity:</strong> Floss Integrations &amp; Securities LLC (Holding Entity; distinct from unestablished DBA Floss Innovations &amp; Accounting LLC) &bull; <strong>Brand:</strong> DOA Floss<br><strong>Principal &amp; Base:</strong> Jesse Reynolds &bull; Ladson, SC</p>
@@ -394,7 +399,7 @@ footer {
   </div>
   <div class="c">
     <section class="b">
-      <details open>
+      <details>
         <summary>🌌 Active Liquidity Pools (swap XLM/BTC/AQUA for eXCH and hold) 🌌</summary>
         <div class="in">
           <div class="pool-row">
@@ -412,13 +417,6 @@ footer {
           <p class="m" style="margin:10px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
         </div>
       </details>
-    </section>
-
-    <section class="b bl">
-      <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
-      <img src="./1946.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
-      <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
-      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
     </section>
 
     <section class="b top-header-box">
@@ -917,6 +915,9 @@ footer {
 
   let filter = "all";
   let activeTrack = null;
+
+  // Ensure all expandable sections start collapsed on load
+  document.querySelectorAll("details").forEach(d => d.removeAttribute("open"));
 
   function render() {
     const q = (search.value || "").trim().toLowerCase();
