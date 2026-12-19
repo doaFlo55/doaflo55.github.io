@@ -228,6 +228,66 @@ footer {
   position: relative;
   z-index: 1;
 }
+/* Catalog Drawer Styles */
+.catalog-panel {
+  display: none;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid rgba(0, 255, 170, 0.35);
+  background: rgba(4, 14, 12, 0.92);
+  text-align: left;
+  max-height: 440px;
+  overflow: auto;
+}
+.catalog-panel.open { display: block; }
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.catalog-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 255, 170, 0.4);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font: inherit;
+  font-size: .88em;
+}
+.catalog-filter {
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 255, 170, 0.4);
+  background: rgba(0, 24, 16, 0.8);
+  color: #00ffaa;
+  font: inherit;
+  font-size: .85em;
+  cursor: pointer;
+}
+.catalog-filter.active {
+  background: #00ffaa;
+  color: #000;
+  font-weight: 700;
+}
+.catalog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.catalog-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: .86em;
+}
+.catalog-item:last-child { border-bottom: none; }
+.catalog-num { color: #ffd700; min-width: 52px; }
+.catalog-title { flex: 1; }
+.catalog-tag { color: #aaa; font-size: .82em; white-space: nowrap; }
+.beat-red { color: #ff3b3b; font-weight: 700; }
 </style>
 </head>
 <body data-stellar-account="GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM">
@@ -263,7 +323,7 @@ footer {
             <li>Slot 15: Coldblime</li>
             <li>Slot 17 (Lead Producer): DOA Floss</li>
             <li>Slot 18 (International Division): Tyreek Ain't No Saint</li>
-            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, Watie Baby & many others </li>
+            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, Watie Baby &amp; many others </li>
           </ul>
           <strong>Producers, Collaborators &amp; Networks</strong>
           <ul style="margin-bottom:0">
@@ -280,8 +340,17 @@ footer {
       <details open>
         <summary>🎵 INDEPENDENT CATALOG (PURCHASABLE MUSIC)</summary>
         <div class="in" style="text-align:center">
-          <p class="m" style="margin-top:0">Direct-to-fan tracks from the <strong>DOA Floss</strong> independent catalog via RouteNote.</p>
-          <a class="btn btn-cyan" style="margin-top:4px" href="https://www.routenote.com" target="_blank" rel="noopener noreferrer">🛒 OPEN CATALOG (ROUTENOTE)</a>
+          <p class="m" style="margin-top:0">Direct-to-fan tracks from the <strong>DOA Floss</strong> independent catalog (1&ndash;422).</p>
+          <button type="button" class="btn btn-cyan" id="toggleCatalogBtn" aria-expanded="false" aria-controls="independentCatalogPanel">📋 SHOW CATALOG (1&ndash;422)</button>
+          <div id="independentCatalogPanel" class="catalog-panel" aria-live="polite">
+            <div class="catalog-controls">
+              <input type="search" id="catalogSearch" class="catalog-input" placeholder="Filter by # or title...">
+              <button type="button" class="catalog-filter active" data-filter="all">All (422)</button>
+              <button type="button" class="catalog-filter" data-filter="beats">Beats (Red)</button>
+            </div>
+            <p class="m" id="catalogMeta" style="margin:0 0 8px;font-size:.82em"></p>
+            <ul id="catalogList" class="catalog-list"></ul>
+          </div>
         </div>
       </details>
     </section>
@@ -335,5 +404,63 @@ footer {
     </section>
   </div>
 </div>
+
+<script>
+(function() {
+  const TOTAL = 422;
+  const RED_BEATS = new Set([29, 31, 39, 40, 41, 42, 43, 44, 137, 219, 273]);
+  const tracks = Array.from({ length: TOTAL }, (_, i) => {
+    const num = i + 1;
+    const isBeat = RED_BEATS.has(num);
+    return {
+      num,
+      title: isBeat ? `Instrumental Anchor #${num}` : `Track ${String(num).padStart(3, "0")} (Pending Import)`,
+      isBeat
+    };
+  });
+
+  const btn = document.getElementById("toggleCatalogBtn");
+  const panel = document.getElementById("independentCatalogPanel");
+  const search = document.getElementById("catalogSearch");
+  const list = document.getElementById("catalogList");
+  const meta = document.getElementById("catalogMeta");
+  let filter = "all";
+
+  function render() {
+    const q = (search.value || "").trim().toLowerCase();
+    const rows = tracks.filter(t => {
+      if (filter === "beats" && !t.isBeat) return false;
+      if (!q) return true;
+      return String(t.num).includes(q) || t.title.toLowerCase().includes(q);
+    });
+    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size}`;
+    list.innerHTML = rows.map(t => `
+      <li class="catalog-item">
+        <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
+        <span class="catalog-title ${t.isBeat ? "beat-red" : ""}">${t.title}</span>
+        <span class="catalog-tag">${t.isBeat ? "Beat" : "Track"}</span>
+      </li>
+    `).join("");
+  }
+
+  btn.addEventListener("click", () => {
+    const open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "✖ HIDE CATALOG (1–422)" : "📋 SHOW CATALOG (1–422)";
+    if (open && !list.children.length) render();
+  });
+
+  document.querySelectorAll(".catalog-filter").forEach(el => {
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".catalog-filter").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      filter = el.dataset.filter;
+      render();
+    });
+  });
+
+  search.addEventListener("input", render);
+})();
+</script>
 </body>
 </html>
