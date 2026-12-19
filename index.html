@@ -278,15 +278,40 @@ footer {
 .catalog-item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
   padding: 6px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-size: .86em;
 }
 .catalog-item:last-child { border-bottom: none; }
+.catalog-item.is-purchasable {
+  background: rgba(0, 255, 170, 0.1);
+  border-left: 3px solid #00ffaa;
+}
+.catalog-item.is-stream {
+  background: rgba(255, 51, 102, 0.08);
+  border-left: 3px solid #ff3366;
+}
 .catalog-num { color: #ffd700; min-width: 52px; }
 .catalog-title { flex: 1; }
-.catalog-tag { color: #aaa; font-size: .82em; white-space: nowrap; }
+.catalog-buy-link { color: #00ffea; font-weight: 700; }
+.catalog-tag { font-size: .82em; white-space: nowrap; }
+.catalog-buy-badge {
+  color: #000;
+  background: #00ffaa;
+  padding: 2px 6px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+.catalog-stream-badge {
+  color: #fff;
+  background: rgba(255, 51, 102, 0.25);
+  border: 1px solid #ff3366;
+  padding: 2px 6px;
+  font-weight: 700;
+  border-radius: 2px;
+}
 .beat-red { color: #ff3b3b; font-weight: 700; }
 </style>
 </head>
@@ -408,14 +433,24 @@ footer {
 <script>
 (function() {
   const TOTAL = 422;
+  const BANDLAB_FALLBACK = "https://www.bandlab.com/doa_floss";
   const RED_BEATS = new Set([29, 31, 39, 40, 41, 42, 43, 44, 137, 219, 273]);
+  // Optional per-track overrides: { [trackNumber]: { buyUrl?: string, bandlabUrl?: string, purchasable?: boolean } }
+  const TRACK_LINKS = {};
+
   const tracks = Array.from({ length: TOTAL }, (_, i) => {
     const num = i + 1;
     const isBeat = RED_BEATS.has(num);
+    const override = TRACK_LINKS[num] || {};
+    const buyUrl = override.buyUrl || null;
+    const purchasable = Boolean(buyUrl && override.purchasable !== false);
     return {
       num,
       title: isBeat ? `Instrumental Anchor #${num}` : `Track ${String(num).padStart(3, "0")} (Pending Import)`,
-      isBeat
+      isBeat,
+      purchasable,
+      buyUrl,
+      bandlabUrl: override.bandlabUrl || BANDLAB_FALLBACK
     };
   });
 
@@ -433,14 +468,25 @@ footer {
       if (!q) return true;
       return String(t.num).includes(q) || t.title.toLowerCase().includes(q);
     });
-    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size}`;
-    list.innerHTML = rows.map(t => `
-      <li class="catalog-item">
-        <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
-        <span class="catalog-title ${t.isBeat ? "beat-red" : ""}">${t.title}</span>
-        <span class="catalog-tag">${t.isBeat ? "Beat" : "Track"}</span>
-      </li>
-    `).join("");
+    const buyCount = rows.filter(t => t.purchasable && t.buyUrl).length;
+    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size} · Purchasable: ${buyCount}`;
+    list.innerHTML = rows.map(t => {
+      const hasBuy = Boolean(t.purchasable && t.buyUrl);
+      const targetUrl = hasBuy ? t.buyUrl : (t.bandlabUrl || BANDLAB_FALLBACK);
+      const rowClass = hasBuy ? "is-purchasable" : "is-stream";
+      const titleClass = `${t.isBeat ? "beat-red" : ""} ${hasBuy ? "catalog-buy-link" : ""}`.trim();
+      const badge = hasBuy
+        ? `<a class="catalog-tag catalog-buy-badge" href="${targetUrl}" target="_blank" rel="noopener noreferrer">BUY ↗</a>`
+        : `<a class="catalog-tag catalog-stream-badge" href="${targetUrl}" target="_blank" rel="noopener noreferrer">BANDLAB 🎧</a>`;
+
+      return `
+        <li class="catalog-item ${rowClass}">
+          <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
+          <a class="catalog-title ${titleClass}" href="${targetUrl}" target="_blank" rel="noopener noreferrer">${t.title}</a>
+          ${badge}
+        </li>
+      `;
+    }).join("");
   }
 
   btn.addEventListener("click", () => {
