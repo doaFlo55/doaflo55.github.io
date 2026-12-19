@@ -219,11 +219,13 @@ ul { margin: 6px 0 10px; padding-left: 18px; }
 }
 .bottom-widget-box {
   max-width: 760px;
-  margin: 16px auto 0;
+  margin: 0 auto 16px;
   padding: 14px;
   border: 1px solid #ff2e51;
   background: rgba(8, 4, 14, 0.92);
   box-shadow: 0 0 14px rgba(255, 46, 81, 0.2);
+  position: relative;
+  z-index: 1;
 }
 .single-bar {
   margin-top: 10px;
@@ -312,12 +314,15 @@ ul { margin: 6px 0 10px; padding-left: 18px; }
 .g { color: #ffd700; text-shadow: 0 0 6px rgba(255, 215, 0, 0.3); }
 .m { color: #aaa; }
 footer {
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 760px;
+  margin: 0 auto 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   text-align: center;
   font-size: .82em;
   color: #888;
+  position: relative;
+  z-index: 1;
 }
 @media(max-width:640px){
   .single-bar { grid-template-columns: 1fr; }
@@ -325,18 +330,103 @@ footer {
 </style>
 </head>
 <body data-stellar-account="GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM">
+
+<footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
+
+<div class="bottom-widget-box" id="bottomBalancesWidget">
+  <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
+</div>
+
 <div class="w">
   <div class="c">
-    <section class="b top-header-box">
-      <div class="top-brand-title">🌌❄️ FLOSS INTEGRATIONS &amp; SECURITIES LLC ❄️🌌</div>
-      <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
+    <section class="b">
+      <details>
+        <summary>💎 WORTH &amp; ASSETS</summary>
+        <div class="in">
+          <p class="g" style="margin-top:0"><strong>Net Worth:</strong> Internal / Unaudited — Public Net Worth Not Published</p>
+          <ul style="margin-bottom:0">
+            <li>On-chain treasury and eXCH liquidity pools are indexed in the primary ledger panel.</li>
+            <li>Past SBA 7(a) loan applications met lender risk/credit thresholds; operations run on internal cashflow, material recovery, and partnerships.</li>
+          </ul>
+        </div>
+      </details>
     </section>
-
-    <section class="b bl">
-      <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
-      <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
-      <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
-      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
+    <section class="b">
+      <details open>
+        <summary>🤝 TEAM &amp; NETWORKS</summary>
+        <div class="in">
+          <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators; no W-2 payroll.</p>
+          <strong>Roster &amp; Artists</strong>
+          <ul>
+            <li>Slot 1: grimm1(therealone)</li>
+            <li>Slot 15: Coldblime</li>
+            <li>Slot 17 (Lead Producer): DOA Floss</li>
+            <li>Slot 18 (International Division): Tyreek Ain't No Saint</li>
+            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, NuBandandhi</li>
+          </ul>
+          <strong>Producers, Collaborators &amp; Networks</strong>
+          <ul style="margin-bottom:0">
+            <li>Producers: FakeFlowers (BandLab), Off-Center (BandLab), Darkness Beats, K Rock Beats, 2 Sideways Productions, Young Grimy, DJY2K ("1AM"), DJ Pain 1 (Painkillers Radio), Anno Domini, Ben Jones, DJ Flippp &amp; 808 Kartel, Deemarc, ATLien Infamous</li>
+            <li>Collaborations &amp; Contests: E-40 collaboration, Coast 2 Coast mixtapes &amp; contests/competitions</li>
+            <li>Target Label &amp; Outreach: Atlantic Records (independent executive &amp; A&amp;R reference building)</li>
+            <li>Platforms &amp; Rights: BandLab, BeatStars, ReverbNation, Passes, BMI</li>
+            <li>Banking &amp; Capital: U.S. Bank, American Express, CLIMB Fund workshops, SBA lending channels</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <section class="b">
+      <details open>
+        <summary>💼 DOA FLOSS — BUSINESS</summary>
+        <div class="in">
+          <p style="margin-top:0"><strong>Entity:</strong> Floss Integrations &amp; Securities LLC (Holding Entity; distinct from unestablished DBA Floss Innovations &amp; Accounting LLC) &bull; <strong>Brand:</strong> DOA Floss<br><strong>Principal &amp; Base:</strong> Jesse Reynolds &bull; Ladson, SC</p>
+          <div class="r">
+            <div><strong>Personal &amp; Business Lane ($250 to $50,000)</strong></div>
+            <div class="m" style="font-size:.9em">Applies on both a personal and business level. Accepted in any currency: cash, crypto, wire transfers, Venmo, or PayPal. Response tightens from 5 business days at $250 down to 5 minutes at $50,000.</div>
+            <table style="margin-top:8px">
+              <tr><td><strong>$250 Floor</strong></td><td>5 business days response window</td></tr>
+              <tr><td><strong>$250 to $50,000 Ladder</strong></td><td>Stepped scaling (+$20, +$50, +$100, +$500, +$1,000, and equal top-end increments) with progressively faster response times</td></tr>
+              <tr><td><strong>$50,000 Tier</strong></td><td>5-minute response window</td></tr>
+            </table>
+          </div>
+          <div class="inv">
+            <div class="g"><strong>Investor XLM Lane (Over $50,000 up to $250,000)</strong></div>
+            <div style="margin-top:4px">Investors only: anything over <strong>$50,000 up to $250,000</strong> must be <strong>XLM</strong> only—no other currency or service scope. <strong>15-minute max contact window</strong> (no minimum wait) to Stellar address <strong>GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</strong>.</div>
+          </div>
+          <table>
+            <tr><td><strong>Music &amp; Media</strong></td><td>Recording, production, beat licensing, master/publishing rights, mixtape/contest runs, collaborations (including E-40), major-label alignment goals (Atlantic Records), and releases (Cyberfloss, Bandoa, I Get Paper, Eclipse).</td></tr>
+            <tr><td><strong>Scrap &amp; Recovery</strong></td><td>Sorting and processing copper, aluminum, brass, steel, HVAC coils, and e-scrap for recycling yards and kiosks.</td></tr>
+            <tr><td><strong>Liquidity &amp; Assets</strong></td><td>Managing Stellar liquidity pools (eXCH/XLM, eXCH/yXLM, eXCH/BTC).</td></tr>
+          </table>
+          <p class="m" style="margin-bottom:0"><strong>Operations:</strong> Principal-led with separate record-keeping across music/media, material recovery, and accounts.</p>
+        </div>
+      </details>
+    </section>
+  </div>
+  <div class="c">
+    <section class="b">
+      <details open>
+        <summary>🌌 Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold) 🌌</summary>
+        <div class="in">
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 1</strong> <span class="m">&bull; LBTADT...SSWKK</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBTADT73OWW5YQ7EUTEQPYYVPECIDH6RI4H72XNE7OOWME6JEEASSWKK" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 2 (eXCH / BTC)</strong> <span class="m">&bull; LBHNX3...EYOC</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBHNX3OH53ZBLF7D2X3PDH5YVA2WLDVIZOAB4QURPCYCJQ334KNQEYOC" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 3</strong> <span class="m">&bull; LDCYE7...45SM3</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LDCYE7RKVJM56YWT67FQWZEXS4F3C2EWJ552KS2QOTHI6A4YZ7A45SM3" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <div class="pool-row">
+            <div><strong>ACTIVE POOL 4 (eXCH / XLM)</strong> <span class="m">&bull; LBOIY6...TM6VU</span></div>
+            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
+          </div>
+          <p class="m" style="margin:10px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
+        </div>
+      </details>
     </section>
 
     <section class="b" style="border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.15)">
@@ -386,103 +476,19 @@ footer {
       </details>
     </section>
 
-    <section class="b">
-      <details open>
-        <summary>🌌 Active Liquidity Pools (swap XLM/BTC/yXLM for eXCH and hold) 🌌</summary>
-        <div class="in">
-          <div class="pool-row">
-            <div><strong>ACTIVE POOL 1</strong> <span class="m">&bull; LBTADT...SSWKK</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBTADT73OWW5YQ7EUTEQPYYVPECIDH6RI4H72XNE7OOWME6JEEASSWKK" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <div class="pool-row">
-            <div><strong>ACTIVE POOL 2 (eXCH / BTC)</strong> <span class="m">&bull; LBHNX3...EYOC</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBHNX3OH53ZBLF7D2X3PDH5YVA2WLDVIZOAB4QURPCYCJQ334KNQEYOC" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <div class="pool-row">
-            <div><strong>ACTIVE POOL 3</strong> <span class="m">&bull; LDCYE7...45SM3</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LDCYE7RKVJM56YWT67FQWZEXS4F3C2EWJ552KS2QOTHI6A4YZ7A45SM3" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <div class="pool-row">
-            <div><strong>ACTIVE POOL 4 (eXCH / XLM)</strong> <span class="m">&bull; LBOIY6...TM6VU</span></div>
-            <a class="btn btn-cyan" style="margin-top:0" href="https://stellar.expert/explorer/public/liquidity-pool/LBOIY6VCUHXNHI5T2EMDU6265CIWCYWRDSOJ7YVQWZZFXZETS43TM6VU" target="_blank" rel="noopener noreferrer">VIEW POOL</a>
-          </div>
-          <p class="m" style="margin:10px 0 0">Proof: <a href="/.well-known/stellar.toml">/.well-known/stellar.toml</a></p>
-        </div>
-      </details>
+    <section class="b bl">
+      <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
+      <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
+      <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
+      <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
     </section>
-  </div>
-  <div class="c">
-    <section class="b">
-      <details open>
-        <summary>💼 DOA FLOSS — BUSINESS</summary>
-        <div class="in">
-          <p style="margin-top:0"><strong>Entity:</strong> Floss Integrations &amp; Securities LLC (Holding Entity; distinct from unestablished DBA Floss Innovations &amp; Accounting LLC) &bull; <strong>Brand:</strong> DOA Floss<br><strong>Principal &amp; Base:</strong> Jesse Reynolds &bull; Ladson, SC</p>
-          <div class="r">
-            <div><strong>Personal &amp; Business Lane ($250 to $50,000)</strong></div>
-            <div class="m" style="font-size:.9em">Applies on both a personal and business level. Accepted in any currency: cash, crypto, wire transfers, Venmo, or PayPal. Response tightens from 5 business days at $250 down to 5 minutes at $50,000.</div>
-            <table style="margin-top:8px">
-              <tr><td><strong>$250 Floor</strong></td><td>5 business days response window</td></tr>
-              <tr><td><strong>$250 to $50,000 Ladder</strong></td><td>Stepped scaling (+$20, +$50, +$100, +$500, +$1,000, and equal top-end increments) with progressively faster response times</td></tr>
-              <tr><td><strong>$50,000 Tier</strong></td><td>5-minute response window</td></tr>
-            </table>
-          </div>
-          <div class="inv">
-            <div class="g"><strong>Investor XLM Lane (Over $50,000 up to $250,000)</strong></div>
-            <div style="margin-top:4px">Investors only: anything over <strong>$50,000 up to $250,000</strong> must be <strong>XLM</strong> only—no other currency or service scope. <strong>15-minute max contact window</strong> (no minimum wait) to Stellar address <strong>GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</strong>.</div>
-          </div>
-          <table>
-            <tr><td><strong>Music &amp; Media</strong></td><td>Recording, production, beat licensing, master/publishing rights, mixtape/contest runs, collaborations (including E-40), major-label alignment goals (Atlantic Records), and releases (Cyberfloss, Bandoa, I Get Paper, Eclipse).</td></tr>
-            <tr><td><strong>Scrap &amp; Recovery</strong></td><td>Sorting and processing copper, aluminum, brass, steel, HVAC coils, and e-scrap for recycling yards and kiosks.</td></tr>
-            <tr><td><strong>Liquidity &amp; Assets</strong></td><td>Managing Stellar liquidity pools (eXCH/XLM, eXCH/yXLM, eXCH/BTC).</td></tr>
-          </table>
-          <p class="m" style="margin-bottom:0"><strong>Operations:</strong> Principal-led with separate record-keeping across music/media, material recovery, and accounts.</p>
-        </div>
-      </details>
-    </section>
-    <section class="b">
-      <details open>
-        <summary>🤝 TEAM &amp; NETWORKS</summary>
-        <div class="in">
-          <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators; no W-2 payroll.</p>
-          <strong>Roster &amp; Artists</strong>
-          <ul>
-            <li>Slot 1: grimm1(therealone)</li>
-            <li>Slot 15: Coldblime</li>
-            <li>Slot 17 (Lead Producer): DOA Floss</li>
-            <li>Slot 18 (International Division): Tyreek Ain't No Saint</li>
-            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, NuBandandhi</li>
-          </ul>
-          <strong>Producers, Collaborators &amp; Networks</strong>
-          <ul style="margin-bottom:0">
-            <li>Producers: FakeFlowers (BandLab), Off-Center (BandLab), Darkness Beats, K Rock Beats, 2 Sideways Productions, Young Grimy, DJY2K ("1AM"), DJ Pain 1 (Painkillers Radio), Anno Domini, Ben Jones, DJ Flippp &amp; 808 Kartel, Deemarc, ATLien Infamous</li>
-            <li>Collaborations &amp; Contests: E-40 collaboration, Coast 2 Coast mixtapes &amp; contests/competitions</li>
-            <li>Target Label &amp; Outreach: Atlantic Records (independent executive &amp; A&amp;R reference building)</li>
-            <li>Platforms &amp; Rights: BandLab, BeatStars, ReverbNation, Passes, BMI</li>
-            <li>Banking &amp; Capital: U.S. Bank, American Express, CLIMB Fund workshops, SBA lending channels</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-    <section class="b">
-      <details>
-        <summary>💎 WORTH &amp; ASSETS</summary>
-        <div class="in">
-          <p class="g" style="margin-top:0"><strong>Net Worth:</strong> Internal / Unaudited — Public Net Worth Not Published</p>
-          <ul style="margin-bottom:0">
-            <li>On-chain treasury and eXCH liquidity pools are indexed in the primary ledger panel.</li>
-            <li>Past SBA 7(a) loan applications met lender risk/credit thresholds; operations run on internal cashflow, material recovery, and partnerships.</li>
-          </ul>
-        </div>
-      </details>
+
+    <section class="b top-header-box">
+      <div class="top-brand-title">🌌❄️ FLOSS INTEGRATIONS &amp; SECURITIES LLC ❄️🌌</div>
+      <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
     </section>
   </div>
 </div>
-
-<div class="bottom-widget-box" id="bottomBalancesWidget">
-  <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
-</div>
-
-<footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
 
 <script>
 // Edit REPO_SWAP_CONFIG to point to your uploaded MP3 and FLAC files in the GitHub repository
