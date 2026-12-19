@@ -204,7 +204,7 @@ ul { margin: 6px 0 10px; padding-left: 18px; }
 }
 .bottom-widget-box {
   max-width: 760px;
-  margin: 0 auto 16px;
+  margin: 16px auto 0;
   padding: 14px;
   border: 1px solid #ff2e51;
   background: rgba(8, 4, 14, 0.92);
@@ -321,10 +321,6 @@ footer {
 
 <footer>&copy; 2026 Jesse Reynolds &bull; DOA Floss &bull; Floss Integrations &amp; Securities LLC. All Rights Reserved.</footer>
 
-<div class="bottom-widget-box" id="bottomBalancesWidget">
-  <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
-</div>
-
 <div class="w">
   <div class="c">
     <section class="b">
@@ -420,7 +416,7 @@ footer {
 
     <section class="b bl">
       <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;color:#ff3366">🎄 BANDLAB PROFILE 🎄</div>
-      <img src="./bandlab-avatar.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
+      <img src="./1946.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
       <div class="bl-name"><strong>DOA FLOSS 💀🪽✨</strong></div>
       <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">🎧 LISTEN ON BANDLAB</a>
     </section>
@@ -430,6 +426,10 @@ footer {
       <div class="k"><a href="https://stellar.expert/explorer/public/account/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" target="_blank" rel="noopener noreferrer">GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM</a></div>
     </section>
   </div>
+</div>
+
+<div class="bottom-widget-box" id="bottomBalancesWidget">
+  <iframe onLoad="var c=this;window.addEventListener('message',function({data,source}){if(c&&source===c.contentWindow&&data.widget===c.src)c.style.height=data.height+'px'},false);" src="https://stellar.expert/widget/public/account/balances/GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM" style="border:none;overflow:hidden;max-width:100%; min-width:300px;max-height:100%;min-height:200px;width:100%"></iframe>
 </div>
 
 <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
