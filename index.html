@@ -26,12 +26,11 @@ body {
   position: relative;
   overflow-x: hidden;
 }
-/* Starry space background overlay */
 body::before {
   content: "";
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-image: 
+  background-image:
     radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
     radial-gradient(1px 1px at 60px 120px, #ffd700, rgba(0,0,0,0)),
     radial-gradient(2px 2px at 150px 70px, #0ff, rgba(0,0,0,0)),
@@ -51,7 +50,6 @@ body::before {
   pointer-events: none;
   z-index: 0;
 }
-/* Cosmic Holiday Nebula Overlay */
 body::after {
   content: "";
   position: fixed;
@@ -85,7 +83,6 @@ body::after {
   backdrop-filter: blur(4px);
   position: relative;
 }
-/* Christmas Festive Ornaments / Corners */
 .b::before {
   content: "✨";
   position: absolute;
@@ -228,7 +225,6 @@ footer {
   position: relative;
   z-index: 1;
 }
-/* Catalog Drawer Styles */
 .catalog-panel {
   display: none;
   margin-top: 14px;
@@ -283,37 +279,42 @@ footer {
   padding: 6px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-size: .86em;
-}
-.catalog-item:last-child { border-bottom: none; }
-.catalog-item.is-purchasable {
-  background: rgba(0, 255, 170, 0.1);
+  background: rgba(0, 255, 170, 0.06);
   border-left: 3px solid #00ffaa;
 }
-.catalog-item.is-stream {
-  background: rgba(255, 51, 102, 0.08);
-  border-left: 3px solid #ff3366;
-}
-.catalog-num { color: #ffd700; min-width: 52px; }
-.catalog-title { flex: 1; }
-.catalog-date { color: #999; font-size: .78em; white-space: nowrap; }
-.catalog-buy-link { color: #00ffea; font-weight: 700; }
-.catalog-tag { font-size: .82em; white-space: nowrap; }
-.catalog-buy-badge {
+.catalog-item:last-child { border-bottom: none; }
+.catalog-num { color: #ffd700; min-width: 48px; }
+.catalog-title { flex: 1; min-width: 0; word-break: break-word; }
+.catalog-price { color: #00ffaa; font-weight: 700; font-size: .84em; white-space: nowrap; }
+.catalog-buy-btn {
   color: #000;
   background: #00ffaa;
-  padding: 2px 6px;
+  border: 1px solid #00ffaa;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: .8em;
   font-weight: 700;
   border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.catalog-stream-badge {
-  color: #fff;
-  background: rgba(255, 51, 102, 0.25);
-  border: 1px solid #ff3366;
-  padding: 2px 6px;
-  font-weight: 700;
-  border-radius: 2px;
+.catalog-buy-btn:hover, .catalog-buy-btn:focus-visible {
+  background: #ffd700;
+  border-color: #ffd700;
+  color: #000;
 }
 .beat-red { color: #ff3b3b; font-weight: 700; }
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 50;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
 </style>
 </head>
 <body data-stellar-account="GDL4IW2SBNV3XH24ZT3ZUSSSCVH6BX4DX4ATJMDMYJVZHY47VCPLINIM">
@@ -342,14 +343,14 @@ footer {
       <details open>
         <summary>🤝 TEAM &amp; NETWORKS</summary>
         <div class="in">
-          <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators; .</p>
+          <p style="margin-top:0"><strong>Staffing:</strong> Principal-operated with roster and project collaborators.</p>
           <strong>Roster &amp; Artists</strong>
           <ul>
             <li>Slot 1: grimm1(therealone)</li>
             <li>Slot 15: Coldblime</li>
             <li>Slot 17 (Lead Producer): DOA Floss</li>
             <li>Slot 18 (International Division): Tyreek Ain't No Saint</li>
-            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, Watie Baby &amp; many others </li>
+            <li>Artists &amp; Talent: Mikey OT, Young Spitta, BXH, Arias, Watie Baby &amp; many others</li>
           </ul>
           <strong>Producers, Collaborators &amp; Networks</strong>
           <ul style="margin-bottom:0">
@@ -364,13 +365,13 @@ footer {
     </section>
     <section class="b" style="border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.15)">
       <details open>
-        <summary>🎵 INDEPENDENT CATALOG (PURCHASABLE MUSIC)</summary>
+        <summary>🎵 INDEPENDENT CATALOG ($1.00 EACH — PAYPAL BUSINESS)</summary>
         <div class="in" style="text-align:center">
-          <p class="m" style="margin-top:0">Direct-to-fan tracks from the <strong>DOA Floss</strong> independent catalog (1&ndash;422).</p>
+          <p class="m" style="margin-top:0">Pay $1.00 via PayPal Business, submit your email, and receive a secure delivery link after verification (1&ndash;422).</p>
           <button type="button" class="btn btn-cyan" id="toggleCatalogBtn" aria-expanded="false" aria-controls="independentCatalogPanel">📋 SHOW CATALOG (1&ndash;422)</button>
           <div id="independentCatalogPanel" class="catalog-panel" aria-live="polite">
             <div class="catalog-controls">
-              <input type="search" id="catalogSearch" class="catalog-input" placeholder="Filter by #, title, or date...">
+              <input type="search" id="catalogSearch" class="catalog-input" placeholder="Filter by # or title...">
               <button type="button" class="catalog-filter active" data-filter="all">All (422)</button>
               <button type="button" class="catalog-filter" data-filter="beats">Beats (Red)</button>
             </div>
@@ -431,436 +432,458 @@ footer {
   </div>
 </div>
 
+<div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <div class="b" style="max-width:440px;width:100%;margin:auto;">
+    <div id="orderModalTitle" style="font-weight:700;color:#00ffaa;margin-bottom:8px;">✉️ SECURE LINK REQUEST ($1.00)</div>
+    <p id="orderTrackLabel" class="g" style="margin:0 0 10px;font-size:.9em;"></p>
+    <form id="orderForm">
+      <div style="margin-bottom:12px;">
+        <a id="paypalPayLink" class="btn btn-cyan" target="_blank" rel="noopener noreferrer" style="margin-top:0;width:100%;text-align:center;">1. Pay $1.00 on PayPal Business</a>
+      </div>
+      <label for="buyerEmail" class="m" style="display:block;font-size:.82em;margin-bottom:4px;">2. Your Email (for secure delivery link after payment)</label>
+      <input id="buyerEmail" type="email" required placeholder="buyer@example.com" class="catalog-input" style="width:100%;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="closeOrderModal" class="catalog-filter">Cancel</button>
+        <button type="submit" class="btn btn-cyan" style="margin-top:0;">Notify Jesse</button>
+      </div>
+      <p id="orderStatus" class="m" style="margin:8px 0 0;font-size:.82em;"></p>
+    </form>
+  </div>
+</div>
+
 <script>
 (function() {
-  const BANDLAB_FALLBACK = "https://www.bandlab.com/doa_floss";
+  // === CONFIGURE THESE BEFORE DEPLOYING ===
+  const PAYPAL_BUSINESS_URL = "https://paypal.me/YOUR_BUSINESS_LINK";
+  const ORDER_WEBHOOK_URL = ""; // Optional: e.g. "https://formspree.io/f/YOUR_FORM_ID"
+  const FALLBACK_NOTIFY_EMAIL = "YOUR_EMAIL@example.com";
+  const PRICE_TEXT = "$1.00";
+
   const RED_BEATS = new Set([29, 31, 39, 40, 41, 42, 43, 44, 137, 219, 273]);
-  // Optional per-track overrides: { [trackNumber]: { buyUrl?: string, bandlabUrl?: string, purchasable?: boolean } }
-  const TRACK_LINKS = {};
 
   const RAW_CATALOG = [
-    [1, "🏀 BΔllin (CΔnt TΔlk) prod. by fΔkeflo...", "19h ago (Dec 18, 2026)"],
-    [2, "RΔinMΔker (FΔkeFlowers)", "1d ago"],
-    [3, "BΔns On Me (prod by BenJonesBeats)", "2d ago"],
-    [4, "pΔy the Bills (prod. by fΔkeflowers)", "4d ago"],
-    [5, "Singin Blue (prod by deemarc)", "6d ago"],
-    [6, "Keep Up (I jus wanna drip) prod. by D...", "6d ago"],
-    [7, "DΔNZE OpenVerze (prod by BenJonesBe...", "6d ago"],
-    [8, "Why You Goin So FΔst (it's like thΔt)...", "6d ago"],
-    [9, "ThΔt Δint Me (FΔkeFlowers) Light it Up", "Dec 12, 2026"],
-    [10, "R4W (Prod. by fΔkeFlowers)", "Dec 12, 2026"],
-    [11, "Come Thru Love (Prod. DJPΔIN1)", "Dec 11, 2026"],
-    [12, "Money In my hΔnd (Prod. by fΔkeflow...", "Dec 11, 2026"],
-    [13, "ReΔl Dumb Shit (FΔkeFlowers)", "Dec 10, 2026"],
-    [14, "plΔyin on my phone (beΔtsByΔppu)", "Dec 6, 2026"],
-    [15, "Check it Out (prod by fΔkeflowers)", "Dec 1, 2026"],
-    [16, "Δll Liez (Prod By DjPain1) Painkilla", "Nov 29, 2026"],
-    [17, "keep countin up (prod. by MiΔ_JayCee)", "Nov 22, 2026"],
-    [18, "BΔnk Right Now", "Nov 19, 2026"],
-    [19, "Δll Δlone (open verse) (prod. by xo)", "Nov 19, 2026"],
-    [20, "CΔllin Me (prod. fakeflowers) #twilightz...", "Nov 18, 2026"],
-    [21, "26th N 10th (fakeflowers)", "Nov 2026"],
-    [22, "ΔlreΔdy Sold Out (fakeflowers)", "Nov 3, 2026"],
-    [23, "I get pΔper (save her) prod by. fakeflowers", "Nov 1, 2026"],
-    [24, "Solo (°)", "Oct 29, 2026"],
-    [25, "Sunroof (ben jones beats)", "Oct 25, 2026"],
-    [26, "wrist on froze BASS BOOSTED BONUS (Pr...", "Oct 23, 2026"],
-    [27, "out here on the block (fakeflowers)", "Oct 18, 2026"],
-    [28, "Motïonless (Prod by FakeFlowers)", "Oct 16, 2026"],
-    [29, "Motïonless the Instrumental (Prod by Fa...", "Oct 16, 2026"],
-    [30, "Δll I Do (prod. fakeflowers)", "Oct 12, 2026"],
-    [31, "Motionless Instrumental 5 (Prod. by Ge...", "Oct 10, 2026"],
-    [32, "back in the trenches (fakeflowers)", "Oct 10, 2026"],
-    [33, "Streets of Gold/NGB (Prod Madderamu...", "Oct 4, 2026"],
-    [34, "⛈️ Get These Bands/prod. by off:-center...", "Oct 3, 2026"],
-    [35, "dubs on it (poolofblood) fakeflowers", "Oct 1, 2026"],
-    [36, "Pink Whitney (RF fam mix)", "Sep 29, 2026"],
-    [37, "MovN Muzic (bluestrip$) prod. fakeflow...", "Sep 29, 2026"],
-    [38, "LiVN N YO LiEZ (certified) prod by fake f...", "Sep 28, 2026"],
-    [39, "Motionless Instrumental 1 (prod. by Ge...", "Sep 23, 2026"],
-    [40, "Motionless Instrumental 6 (prod. by Ge...", "Sep 22, 2026"],
-    [41, "Motionless Instrumental 2 (prod. by Ge...", "Sep 22, 2026"],
-    [42, "Motionless Instrumental 4 (prod. by Ge...", "Sep 22, 2026"],
-    [43, "Motionless Instrumental 3 (Prod. by Ge...", "Sep 22, 2026"],
-    [44, "Motionless Instrumental 1 (prod. by Ge...", "Sep 22, 2026"],
-    [45, "bodies n da back (betwiin)", "Sep 21, 2026"],
-    [46, "shake iit (just wanna make it) prod fakef...", "Sep 19, 2026"],
-    [47, "45 below (Prod. DeeMarc) extended ...", "Sep 18, 2026"],
-    [48, "Drift Away (prod. deemarc)", "Sep 17, 2026"],
-    [49, "Don't know me", "Aug 27, 2026"],
-    [50, "crypto", "Aug 26, 2026"],
-    [51, "GONE HOME", "Aug 17, 2026"],
-    [52, "Something Else (openVerse) Prod By Day...", "Aug 10, 2026"],
-    [53, "Off the PlΔne ✈️ (betwiin)", "Aug 9, 2026"],
-    [54, "make@move", "Aug 2, 2026"],
-    [55, "(pullin up @magic) Prod by Betwiin", "Aug 1, 2026"],
-    [56, "(shorty is a vibe) betwiin OPEN Verse ...", "Jul 15, 2026"],
-    [57, "ThΔ RΔIN ☔☔⚡⛈️", "Jul 8, 2026"],
-    [58, "Blowin Strong (Chicken Nugget) ft grim...", "May 29, 2026"],
-    [59, "Thru Yo Doe (djpain1)", "Apr 11, 2026"],
-    [60, "Drip Drop Drip (betwiin)", "Apr 8, 2026"],
-    [61, "let's get paid (openverse)", "Mar 8, 2026"],
-    [62, "Imma neva stop ft young spitta", "Mar 1, 2026"],
-    [63, "ThΔts WhΔt I HΔte (BeatsFromBelow)", "Feb 22, 2026"],
-    [64, "if u want it (winess beats)", "Jan 19, 2026"],
-    [65, "So So Long (Stir-it)", "Jan 19, 2026"],
-    [66, "CyberPunk 2026 (prod by doafloss & da...", "Dec 23, 2025"],
-    [67, "booze and this bong", "Dec 8, 2025"],
-    [68, "FΔNTΔ (open verse)", "Nov 24, 2025"],
-    [69, "Cool It Off (Prod.by Fo'Real Beatzz)", "Nov 19, 2025"],
-    [70, "raccitup (open verse) betwiin", "Nov 18, 2025"],
-    [71, "Headshot - prod by Darkness beats", "Nov 15, 2025"],
-    [72, "lose my mind cypher 2025", "Oct 26, 2025"],
-    [73, "Gettin Spooky (Prod GS SOUNDS)", "Oct 24, 2025"],
-    [74, "Gridlock", "Oct 22, 2025"],
-    [75, "556vs223 (Prod. by DJPain1) Ft BillyBlade", "Oct 13, 2025"],
-    [76, "The Darkness trap beat prod by Darknes...", "Oct 10, 2025"],
-    [77, "Purple (Th3 creΔtiv Proce$$)", "Oct 10, 2025"],
-    [78, "reasy beats (ROSE)", "Sep 20, 2025"],
-    [79, "Rollin' With The GreΔtest Ft. Rhapalo...", "Sep 20, 2025"],
-    [80, "NoCapN⁴ Cypher (GoDj) bonus track", "Sep 18, 2025"],
-    [81, "LΔyLoW (PΔGΔNi)", "Aug 30, 2025"],
-    [82, "Crosses (beatmage)", "Aug 22, 2025"],
-    [83, "TrΔp Don't Hit Like Mine (niko) ft B2H...", "Aug 2, 2025"],
-    [84, "beat edit", "Jul 25, 2025"],
-    [85, "PΔtek", "Jul 21, 2025"],
-    [86, "EΔT", "Jul 19, 2025"],
-    [87, "r.i.m.f.p (betwiin)", "Jul 16, 2025"],
-    [88, "CantSleepCollab (atlantian)", "Jul 11, 2025"],
-    [89, "ThΔ RΔIN ☔☔⚡⛈️", "Jul 8, 2025"],
-    [90, "hate the drip (bricks)", "Jun 30, 2025"],
-    [91, "everydΔe", "Jun 28, 2025"],
-    [92, "THE MELODY", "Jun 26, 2025"],
-    [93, "(FREE) 2Pac Type Beat - Thug Life", "Jun 25, 2025"],
-    [94, "Don't Play Wit That 🔥", "Jun 25, 2025"],
-    [95, "moonlight", "Jun 24, 2025"],
-    [96, "CantSleepCollab", "Jun 23, 2025"],
-    [97, "Up On ThΔ Roof (Just Floatin)", "Jun 19, 2025"],
-    [98, "Fantom × DOA beat Remix (FΔll N Lu...", "Jun 19, 2025"],
-    [99, "2HottAnnoPackbeat2", "Jun 16, 2025"],
-    [100, "2hotAnnoPackbeat1", "Jun 15, 2025"],
-    [101, "Hold my Choppa (Prod.One Bite Beats)", "Jun 12, 2025"],
-    [102, "My Body (BETWIIN)", "Jun 11, 2025"],
-    [103, "FΔiry MetΔl (doΔ)", "Jun 7, 2025"],
-    [104, "too Icy (intense)", "Jun 5, 2025"],
-    [105, "Δre u CrΔZy/ReΔL ((DarknessBeatz)) ...", "Jun 5, 2025"],
-    [106, "Indiana Jones (Prod. By Majestic Bxnds)", "Jun 4, 2025"],
-    [107, "1 DΔY (InTheRΔIn)", "Jun 4, 2025"],
-    [108, "Fantom × DOA beat Remix (FΔII N LuV) i...", "Jun 2, 2025"],
-    [109, "BS DL Fantom Prod", "Jun 2, 2025"],
-    [110, "Run It (Betwiin)", "May 31, 2025"],
-    [111, "I'ma Ryda/Supa Wet (ft iCREA8) doa Mix", "May 30, 2025"],
-    [112, "Where did you go2 (boy50)", "May 30, 2025"],
-    [113, "Different", "May 28, 2025"],
-    [114, "AnnoCompPack10", "May 26, 2025"],
-    [115, "AnnoCompPack10 (explicit)", "May 26, 2025"],
-    [116, "ΔLL BLΔCK ft Mikey OT (rapfamebeat)", "May 17, 2025"],
-    [117, "I believe in Ghosts 👻", "May 15, 2025"],
-    [118, "DoΔ I'm Still fly (2025) Mannie Fresh ...", "May 13, 2025"],
-    [119, "got that work/golddigger/$werV (BE...", "May 12, 2025"],
-    [120, "ThΔy wΔnt / BeΔtstΔR (8th Hood) doaX8", "May 9, 2025"],
-    [121, "ONE LAST TIME TRAP BEAT BY DARKNES...", "May 5, 2025"],
-    [122, "Luxury (ΔMG)", "May 3, 2025"],
-    [123, "Brother is Cooked (RapFame track) B...", "Apr 29, 2025"],
-    [124, "Beat Of The Dat 85 (RapFame Studio)", "Apr 29, 2025"],
-    [125, "ft.? OPENVERS E (need that smoke)", "Apr 24, 2025"],
-    [126, "freestyle RF beat", "Apr 23, 2025"],
-    [127, "Telegram BEAT", "Apr 23, 2025"],
-    [128, "😇 Trap beat😇 Snow Feather Beat's 🪶", "Apr 21, 2025"],
-    [129, "100 rfcontest", "Apr 19, 2025"],
-    [130, "Rew!Nd (RFbeat) blowIN ON that Fi", "Apr 18, 2025"],
-    [131, "Boy50 (keep Running)", "Apr 14, 2025"],
-    [132, "PlΔyN No GΔmes ft. BillyBlade /DoA ...", "Apr 12, 2025"],
-    [133, "NoCΔpN² CYPHER (Kendrick Lamar T...", "Apr 6, 2025"],
-    [134, "Get Em Gone (Coldblime) open verse", "Apr 6, 2025"],
-    [135, "164 BPM Storm ThΔ Block(Beat)", "Apr 2, 2025"],
-    [136, "New Type of Plug (Limit Beats)", "Mar 23, 2025"],
-    [137, "Need that smoke Instrumental", "Mar 22, 2025"],
-    [138, "echo", "Mar 20, 2025"],
-    [139, "BEATSTARS REMIX Challenge ft Joyner L...", "Mar 11, 2025"],
-    [140, "Run It Up (prod by.)", "Mar 10, 2025"],
-    [141, "VINIM (Prod.One Bite Beats) ft iCR3A8", "Mar 8, 2025"],
-    [142, "If you Know ( beeeetwiiin ) OPEN VERSE", "Mar 8, 2025"],
-    [143, "Go Anno (4 PROFIT)", "Mar 8, 2025"],
-    [144, "Gas Pump ⛽", "Mar 5, 2025"],
-    [145, "AD2 BEAT (Froze Up)", "Mar 3, 2025"],
-    [146, "Can you see", "Mar 3, 2025"],
-    [147, "Bill Cypher", "Feb 27, 2025"],
-    [148, "No Roof (ft. iCr3a8) Coldblime", "Feb 23, 2025"],
-    [149, "CALLN ME ft AcedOut & Lunatic Loona", "Feb 23, 2025"],
-    [150, "Risk It ΔLL", "Feb 22, 2025"],
-    [151, "allstar mix chop sample flow", "Feb 19, 2025"],
-    [152, "Jus Drop It/$leepwalkin (BenJonesBeats)", "Feb 17, 2025"],
-    [153, "Bring It Back (VDayMix) single", "Feb 14, 2025"],
-    [154, "Hot Like Summerville", "Feb 13, 2025"],
-    [155, "Evrybody My Enemy (open verse)", "Feb 5, 2025"],
-    [156, "(Look How I $lide) Coldblime trapordie r...", "Feb 4, 2025"],
-    [157, "Look In Her Eyes 👀 (Coldblime)", "Feb 2, 2025"],
-    [158, "Handle On Me (Coldblime)", "Jan 31, 2025"],
-    [159, "I B ON MYN (open verse) flossmusicbeat", "Jan 28, 2025"],
-    [160, "Caliente (FlossMusicBeat)", "Jan 25, 2025"],
-    [161, "Scrollin (DjPain1)", "Jan 17, 2025"],
-    [162, "DOA IYF CYPHER 3 ft. i.Cr3a8/Aced.O...", "Jan 17, 2025"],
-    [163, "AD3 BEAT (Go)Anno", "Jan 16, 2025"],
-    [164, "e40 - CONMACKULATIONS REMIX C...", "Jan 13, 2025"],
-    [165, "Genr8r (Prod . by Mans Yany)", "Jan 12, 2025"],
-    [166, "2 FΔr Out (I'm Out Here) botd11 (You...", "Jan 7, 2025"],
-    [167, "bOTD10 (GLI$TEN) #beatofthedaydo...", "Jan 6, 2025"],
-    [168, "ice in my veins (young grizzly)", "Jan 5, 2025"],
-    [169, "ThΔts WhΔt I HΔte (BeatsFromBelow)", "Jan 4, 2025"],
-    [170, "Classiq", "Jan 4, 2025"],
-    [171, "Get Me Right (DjPain1)", "Dec 30, 2024"],
-    [172, "Δll I Want (beat of the day 8)", "Dec 25, 2024"],
-    [173, "Secret SΔNtΔ(beat of the Day)12/25/24", "Dec 25, 2024"],
-    [174, "Don't PlΔy Wit Me ft ICR3A8 (CODE.441)", "Dec 24, 2024"],
-    [175, "No ScammRz (I'M GOOD) ft ICr3a8", "Dec 23, 2024"],
-    [176, "Im Goin FΔr (beat by Darkness) OPENVE...", "Dec 21, 2024"],
-    [177, "DARKNESS BEATS HOOK", "Dec 20, 2024"],
-    [178, "B.R.I.D.G.E. ft HawkLyfe", "Dec 20, 2024"],
-    [179, "my zone ft la suca", "Dec 20, 2024"],
-    [180, "RF BEAT OF THE DAY 5", "Dec 18, 2024"],
-    [181, "BeatOfTheDay^6 (DONT U)", "Dec 18, 2024"],
-    [182, "SO DARK (BEAT BY DARKNESS)", "Dec 17, 2024"],
-    [183, "Already Kno", "Dec 16, 2024"],
-    [184, "Let back my roof (open verse)", "Dec 16, 2024"],
-    [185, "Thug 4 The Blues (PUSSY)", "Dec 16, 2024"],
-    [186, "talk it out (Coldblime)", "Dec 16, 2024"],
-    [187, "bish u stank (atlantian) BONUS TRACK", "Dec 15, 2024"],
-    [188, "My Blick (Coldblime)", "Dec 11, 2024"],
-    [189, "kitchen (coldblime) open", "Dec 9, 2024"],
-    [190, "Gettin Dirty", "Dec 9, 2024"],
-    [191, "Cappin", "Dec 5, 2024"],
-    [192, "BACK2BACK(FLIP IT) Darkness Beats", "Nov 29, 2024"],
-    [193, "IntroVert - PROD EXCLUSIVELY", "Nov 29, 2024"],
-    [194, "Look Up", "Nov 28, 2024"],
-    [195, "keep it down/NASTY ft lil jon (Coldblime)", "Nov 26, 2024"],
-    [196, "Untitled Oct 9, 2024, 8:10 PM", "Nov 21, 2024"],
-    [197, "NoCapn cypher", "Nov 8, 2024"],
-    [198, "*Back Lost* EP MIX Album Prod By (W...", "Nov 5, 2024"],
-    [199, "RMCs paradise", "Nov 5, 2024"],
-    [200, "[Crushing Buds] prod by snow feather be...", "Nov 5, 2024"],
-    [201, "Waited All My Life ft. YG Vicious (DJ-Pai...", "Nov 5, 2024"],
-    [202, "hands onna nina", "Nov 3, 2024"],
-    [203, "Like A Baker (RF beat of the day)", "Nov 3, 2024"],
-    [204, "D£STN¥ ft Tyrique_Aint_No_Saint (Anno ...", "Sep 30, 2024"],
-    [205, "I Got Yo B", "Sep 27, 2024"],
-    [206, "untitled drippp", "Sep 26, 2024"],
-    [207, "Love Iz War (P1)", "Sep 23, 2024"],
-    [208, "Bussn (3beats) 🚐", "Sep 23, 2024"],
-    [209, "SΔYONΔRΔ (ft Grimm1) Prod. by Anno ...", "Sep 21, 2024"],
-    [210, "Tell Me (juiceworld type) free/forkable", "Sep 20, 2024"],
-    [211, "beat of the day 2", "Sep 19, 2024"],
-    [212, "shutup turnup (Shutup Ashley)", "Sep 16, 2024"],
-    [213, "Nobody Love Me (AK Beats)", "Sep 15, 2024"],
-    [214, "DJPAIN1 ( BRAWLER )", "Sep 14, 2024"],
-    [215, "don't go (karock)", "Sep 13, 2024"],
-    [216, "tawp", "Sep 12, 2024"],
-    [217, "Boomerang/Move ft. Billyon", "Sep 12, 2024"],
-    [218, "Untitled Aug 31, 2024 1:15 PM", "Sep 12, 2024"],
-    [219, "BΔK uP(Jacob lethal instrumental)", "Sep 12, 2024"],
-    [220, "I Kno (RichHomieRemix)", "Sep 11, 2024"],
-    [221, "Anotha LvL prod by darkness beats", "Sep 10, 2024"],
-    [222, "Alive In It (DjPain1)", "Sep 10, 2024"],
-    [223, "DARK N DANGEROUS (DJY2K) FT. GRIM...", "Sep 10, 2024"],
-    [224, "Fi on me \"GLock in my Lap\" (Coldblime)", "Sep 8, 2024"],
-    [225, "hi (SP)", "Sep 7, 2024"],
-    [226, "On DΔ Scooter 🛴 (Prod by Darkness be...", "Sep 6, 2024"],
-    [227, "So Wet ft OGK Kenny & GrimM1 (prod. ...", "Sep 2, 2024"],
-    [228, "Δll My Life (Δone)", "Aug 31, 2024"],
-    [229, "SLΔP EINSTEIN", "Aug 29, 2024"],
-    [230, "Paradise ft Mikey_ot", "Aug 23, 2024"],
-    [231, "Put It On", "Aug 14, 2024"],
-    [232, "Lo' ft GB BubbaHA23 (Prod Exclu5!ve...", "Aug 12, 2024"],
-    [233, "RF CHOP (Prod by. Young Grizzly)", "Aug 12, 2024"],
-    [234, "2muchIce (LegionBeats Ft MJ)", "Aug 10, 2024"],
-    [235, "WOΔ ft. GRIMM1 😈 (TheLegionBeats)", "Aug 9, 2024"],
-    [236, "redheads", "Aug 7, 2024"],
-    [237, "VSTΔR - Lift me up ft DoΔ Floss", "Aug 7, 2024"],
-    [238, "🌬️ (betwiin)", "Aug 5, 2024"],
-    [239, "realzhxt (betwiin)", "Aug 2, 2024"],
-    [240, "🤯mind gone🤐 (T&R Beats) Ft GrimM...", "Aug 2, 2024"],
-    [241, "Porsche Truck (Red Cup) ft Mikey Ot", "Aug 1, 2024"],
-    [242, "Let Me See it (Be-Twiin)", "Jul 31, 2024"],
-    [243, "yeat type beat - HUINJA", "Jul 30, 2024"],
-    [244, "bop REMIX ft mikey_ot (betwiin)", "Jul 30, 2024"],
-    [245, "CrΔzy (DJFlipp)", "Jul 29, 2024"],
-    [246, "Go Outside (betwiin)", "Jul 28, 2024"],
-    [247, "seagulls (prod. dj-Pain 1)free", "Jul 28, 2024"],
-    [248, "Snow feather beats [Astroid]Trap beT", "Jul 28, 2024"],
-    [249, "I See You (The Legion Beats) ft Mikey_...", "Jul 27, 2024"],
-    [250, "JULY BEAT 2", "Jul 24, 2024"],
-    [251, "🔥 Nitro Circus 🎪 (Prod By DjPain1) ft...", "Jul 23, 2024"],
-    [252, "Want You ft P2raw (LegionBeats)", "Jul 2024"],
-    [253, "Echoes - Dark Trap Type Beat - 90BPM", "Jul 21, 2024"],
-    [254, "556vs223 (Prod. by DJPain1) Ft BillyBlade", "Jul 21, 2024"],
-    [255, "Slide_(Official Audio)", "Jul 20, 2024"],
-    [256, "556vs223 (Prod. by DJPain1)", "Jul 20, 2024"],
-    [257, "Gallardo - Prod. Snow feather beats", "Jul 20, 2024"],
-    [258, "OPEN VERSE Bouta Bag 💰 (Young_N...", "Jul 20, 2024"],
-    [259, "Not Δ Game Ft. Mikey_Ot (Prod. by D...", "Jul 19, 2024"],
-    [260, "FORKEEPS (ft mikeyOT, Grimm1, Doa...", "Jul 19, 2024"],
-    [261, "Countin Blue ( prod by snow feather b...", "Jul 18, 2024"],
-    [262, "4 Freestyle (prod Intense)", "Jul 18, 2024"],
-    [263, "That Ain't It ft Mikey_ot (Novacaine)", "Jul 18, 2024"],
-    [264, "{FREE} Ambition (Prod WickedBeats)", "Jul 15, 2024"],
-    [265, "Miss iT ft Mikey OT (Legion Beats)", "Jul 14, 2024"],
-    [266, "Fading Trap beat 🔥 By snow feather be...", "Jul 13, 2024"],
-    [267, "Shootchu ft Yuung Grimey", "Jul 13, 2024"],
-    [268, "Different Division (YoungDrillBeatz)", "Jul 13, 2024"],
-    [269, "Music Keeps Me Δlive (Legion Beats) ...", "Jul 12, 2024"],
-    [270, "Slayer (Beatstars. com)", "Jul 9, 2024"],
-    [271, "I Lost Hope (Prod. by SnowFeather Be...", "Jul 8, 2024"],
-    [272, "Pull Up (Camcartermusic)", "Jul 8, 2024"],
-    [273, "RΔdieo (Goin'44ever Logic Instrumen...", "Jul 5, 2024"],
-    [274, "Once Δ Thug ft. SnowFeather (Prod. b...", "Jul 5, 2024"],
-    [275, "All Da Time ft. 😈 Grimm1 (Prod. by Ba...", "Jul 4, 2024"],
-    [276, "Fk Da Game Up (waytoolost)", "Jul 4, 2024"],
-    [277, "Out Of Time (prod. by Waytoolost)", "Jul 2, 2024"],
-    [278, "Tourist (snippet) iktj bonus sample", "Jul 1, 2024"],
-    [279, "Fk Da Game Up (waytoolost)", "Jun 30, 2024"],
-    [280, "How It Go Down(Prod. Weeley) ft bIll...", "Jun 30, 2024"],
-    [281, "u already kno (ProD. BEN WAVE)", "Jun 29, 2024"],
-    [282, "Better Security", "Jun 26, 2024"],
-    [283, "Multi-player (prod. by SMEBEATS)", "Jun 21, 2024"],
-    [284, "MimsWorld (JustLikeMe) ft. DoaFloss", "Jun 7, 2024"],
-    [285, "Like That_(Official Audio) Gone Again", "Jun 3, 2024"],
-    [286, "DEM RAK's", "Jun 3, 2024"],
-    [287, "puttin n pain (prod. Skreer)", "Jun 3, 2024"],
-    [288, "StayFlyyFreestyleMixx(open verse)", "Jun 2, 2024"],
-    [289, "Gone 4ever ft. Yuung Grimey", "Jun 2, 2024"],
-    [290, "Hook On It (Fli) Prod. YvngLando", "Jun 2, 2024"],
-    [291, "F.T.S ft. billyon & Thug P. (prod. by col...", "May 31, 2024"],
-    [292, "BillyBlade - 556 (PROD. BLAZENN)", "May 31, 2024"],
-    [293, "BillyBlade - Get Down ft Doa Floss", "May 31, 2024"],
-    [294, "L♡VE ME", "May 30, 2024"],
-    [295, "Dat Boi Na$ty", "May 29, 2024"],
-    [296, "Dolla fo' Dolla Remix ft Doa Floss", "May 28, 2024"],
-    [297, "(DoaFloss X MurdaBeatz) #CONTEST Thr...", "May 27, 2024"],
-    [298, "skrate 2 da money ft. billyon (openve...", "May 26, 2024"],
-    [299, "Get TF Back (PROD BLAZE)ft DoA_Floss", "May 26, 2024"],
-    [300, "Purple N Grape 🍇 (prod Betwiin) ft ...", "May 26, 2024"],
-    [301, "Cash County (Traumatized Beats)", "May 24, 2024"],
-    [302, "Murdabeatz Remix", "May 23, 2024"],
-    [303, "Banz (Prod. by KayRocJayB£ATS)", "May 20, 2024"],
-    [304, "Gettin Loose FT. RMC1", "May 20, 2024"],
-    [305, "I'm from the streets (damnLuther)", "May 18, 2024"],
-    [306, "Tha Monei (prod. by Intense)", "May 18, 2024"],
-    [307, "set it off(remix) #openverse", "May 16, 2024"],
-    [308, "Cash County (Traumatized Beats)", "May 15, 2024"],
-    [309, "Hope I Make It (ft. RMC_1) prod.by B...", "May 12, 2024"],
-    [310, "set it off", "May 11, 2024"],
-    [311, "5432 (sample)", "May 7, 2024"],
-    [312, "Memories (IKov)", "May 7, 2024"],
-    [313, "2 DA MOON ($INGERS!)", "May 5, 2024"],
-    [314, "DIS shit (Prod. by Be-Twiin)", "May 5, 2024"],
-    [315, "spit different", "May 4, 2024"],
-    [316, "I killed The Joker 🃏 🔫 (be-twiin)", "May 3, 2024"],
-    [317, "Whip Back ft Mikey OT (Prod. Versa)", "Apr 30, 2024"],
-    [318, "§peedin Δt nite (Prod. @DJY2K)", "Apr 29, 2024"],
-    [319, "The Low Down Prod by RealBeatzz", "Apr 27, 2024"],
-    [320, "2 Da Bank", "Apr 24, 2024"],
-    [321, "BEATz (Prod. By. ATLienInfamous)", "Apr 23, 2024"],
-    [322, "DopeBoyz - (Prod. EddieB) OT x Snow...", "Apr 21, 2024"],
-    [323, "MΔD ft. MR. $LOTH (Prod. by DoΔ x B...", "Apr 15, 2024"],
-    [324, "GOIN OFF - $nowfeather", "Apr 14, 2024"],
-    [325, "SnowMan- Cold HeΔrted ft DoΔ Flo$...", "Apr 13, 2024"],
-    [326, "$tep BΔck ft DoΔFloss", "Apr 13, 2024"],
-    [327, "💧", "Apr 12, 2024"],
-    [328, "$pitt FlΔmez (Prod. by Kay Roc)", "Apr 12, 2024"],
-    [329, "I Turn Blu 🥶 (Prod. by $nowfeather b...", "Apr 11, 2024"],
-    [330, "$pitt FlΔmez (Prod. by Kay Roc)", "Apr 11, 2024"],
-    [331, "bow chicka wow wow", "Apr 11, 2024"],
-    [332, "Perkalator ft Mikey_ot", "Apr 11, 2024"],
-    [333, "skittlez", "Apr 11, 2024"],
-    [334, "IlluminΔti - Ft. Mikey_OT (Prod. By. AT...", "Apr 10, 2024"],
-    [335, "Floss Music (realbeatz)", "Apr 10, 2024"],
-    [336, "Anotha Cup", "Apr 9, 2024"],
-    [337, "MIKEY_OT - Payroll", "Apr 8, 2024"],
-    [338, "P2RAW TrapitOut FT DOAflo$$", "Apr 2, 2024"],
-    [339, "open ver$3 x TrapitOut FT DOAflo$$", "Apr 2, 2024"],
-    [340, "DollA$ ft. Grimm1 (Prod. T&R x DoA)", "Apr 1, 2024"],
-    [341, "Dope boys ft. (Prod @Eddie__B)", "Mar 31, 2024"],
-    [342, "The Bounce (Prod by Exclusive Heat)", "Mar 30, 2024"],
-    [343, "SoDope ft DoA Floss", "Mar 29, 2024"],
-    [344, "Shark Bites- (DoA Floss x ATLienInfam...", "Mar 27, 2024"],
-    [345, "5432(sample)", "Mar 27, 2024"],
-    [346, "Grimm1 ft DoA_Floss (Prod by Lazy Ri...", "Mar 26, 2024"],
-    [347, "Da Bottom 2.0- (Prod. By. ATLienInfa...", "Mar 25, 2024"],
-    [348, "IT's AliV3 - (Prod. by White Eyes Beats)", "Mar 23, 2024"],
-    [349, "PlΔy This Δt My FunerΔL", "Mar 21, 2024"],
-    [350, "Faster (Prod. KristyanUK)", "Mar 18, 2024"],
-    [351, "DollΔ'$ (Prod. T&R x DoΔ)", "Mar 14, 2024"],
-    [352, "rap rock 165 bpm", "Mar 14, 2024"],
-    [353, "SΔL$Δ *LEΔk*", "Mar 12, 2024"],
-    [354, "I'\"m Gone (Prod. BE-Twiin BeΔts)", "Mar 10, 2024"],
-    [355, "Dont Touch My Ride (trashbagbeats)", "Mar 9, 2024"],
-    [356, "I'm $o Busted", "Mar 7, 2024"],
-    [357, "In The Sky (Prod. by Boger)", "Mar 7, 2024"],
-    [358, "Guud Mornin' (Prod. by kayrocbeats)", "Mar 6, 2024"],
-    [359, "B4reΔL {prod.t&R}", "Feb 27, 2024"],
-    [360, "On God (prod. by Svgarloops)", "Feb 26, 2024"],
-    [361, "Intro (GS sounds)", "Feb 23, 2024"],
-    [362, "Ratchet (Santana star beats)", "Feb 20, 2024"],
-    [363, "Yo Gurl (prod. svgarbeatz)", "Feb 14, 2024"],
-    [364, "bad dreams (Prod by DJ Kronic Beats)", "Feb 12, 2024"],
-    [365, "Losin' Love ft. DoΔ Flo$$", "Jan 26, 2024"],
-    [366, "Nobody Knows (prod by Gibbo)", "Jan 25, 2024"],
-    [367, "Got That Thang ft. DoA Flo$$", "Jan 20, 2024"],
-    [368, "powor flo (Prod. by Lazy Ryda)", "Jan 19, 2024"],
-    [369, "45 below (Prod. DeeMarc)", "Jan 5, 2024"],
-    [370, "Rak (LQ) LEaK", "Jan 4, 2024"],
-    [371, "Mikey OT - (Get yo bag up) ft. DoA Fl...", "Jan 2, 2024"],
-    [372, "HΔND$ ON !T (Prod.One Bite Beats)", "Dec 26, 2023"],
-    [373, "GRIND3R (093N V3R§£) YouTube beat", "Dec 24, 2023"],
-    [374, "Hands On It ((open verse))(Prod.One Bit...", "Dec 22, 2023"],
-    [375, "Flood (Prod. by 4L3X_LJS_)Remix Pro...", "Dec 22, 2023"],
-    [376, "Bodies Droppin' ( by RealBeatzz )", "Dec 19, 2023"],
-    [377, "Water (Ft. TooDope$Aaron) \"Icy Twat\"", "Oct 31, 2023"],
-    [378, "No More (prod. tha Venom Musik) EX...", "Oct 26, 2023"],
-    [379, "WAK (Snippet) EXTENDED EDITION", "Oct 25, 2023"],
-    [380, "Party (ft Bomber MC & Fred Nice)", "Oct 21, 2023"],
-    [381, "Eyes Closed (SGL)", "Oct 18, 2023"],
-    [382, "King Raiza - Get Wit It (ft. Doa_Flo...", "Oct 16, 2023"],
-    [383, "Medicine (Prod. by @bandlab)", "Oct 15, 2023"],
-    [384, "BONUS TRACK * Hold !t (Screwed & Sl...", "Oct 14, 2023"],
-    [385, "Hold !t (prod.by Real beatz)", "Oct 14, 2023"],
-    [386, "Dance_Flo (Prod. by 2HazzzeBeats)", "Oct 12, 2023"],
-    [387, "Double Up (Remix) Prod. by 71ter", "Oct 2023"],
-    [388, "Double Up (Remix) Prod. by Z1ter", "Oct 10, 2023"],
-    [389, "Tee'd Up (Prod. By Atlieninfamous)", "Oct 8, 2023"],
-    [390, "King Raiza - Pipe Down ft. DoA Flo$$", "Oct 7, 2023"],
-    [391, "Them Boyy (atlieninfamous)", "Oct 6, 2023"],
-    [392, "Hop N Da Bak (atlieninfamous)", "Oct 6, 2023"],
-    [393, "All My Fans R (prod. by KayRoeB£...", "Oct 3, 2023"],
-    [394, "So Dangerous (unreleased snippet)", "Oct 2, 2023"],
-    [395, "CNN", "Oct 2, 2023"],
-    [396, "Bakin' $oda (WeAreRawTalent)", "Oct 1, 2023"],
-    [397, "Yoom. (WeAreRawTalent)", "Sep 30, 2023"],
-    [398, "RYDE (fo'real beatz)", "Sep 24, 2023"],
-    [399, "GWALLΔ (freestyle) prod. 1weeley", "Sep 23, 2023"],
-    [400, "2o3 (This is the §outh)", "Sep 22, 2023"],
-    [401, "Double up (prod. Ziter)", "Sep 21, 2023"],
-    [402, "MAD (Bandlab Beats)", "Sep 18, 2023"],
-    [403, "Playing Wit Da Beats (Fo'real Beatz)", "Sep 17, 2023"],
-    [404, "WNDO DWN (Fo'real Beatz)", "Sep 15, 2023"],
-    [405, "AIN RYT (Fo'real Beatz)", "Sep 14, 2023"],
-    [406, "So Wrong (bonus Trak)", "Sep 14, 2023"],
-    [407, "MONEI (Prod Keeanuu)", "Sep 14, 2024"],
-    [408, "Money N Da Wall (Prod. by Naylee)", "Sep 13, 2023"],
-    [409, "Shooter's On Go (prod. by Lexel) ft Lexel", "Sep 13, 2023"],
-    [410, "Rxck Shxt (Prod. by Zupehr)", "Sep 13, 2023"],
-    [411, "FALLN (prod. by Winess)", "Sep 13, 2023"],
-    [412, "GLTCHN (Fo'real Beatz)", "Sep 12, 2023"],
-    [413, "auto2oon (Fo'real Beatz)", "Sep 10, 2023"],
-    [414, "Ready 2 Go (prod. by Justintimebeats)", "Sep 10, 2023"],
-    [415, "What §he Wants", "Sep 7, 2023"],
-    [416, "No Mañana snippet(prod. by Crunkai...", "Sep 5, 2023"],
-    [417, "BLU BNJMN (Prod. Crunkaintdead)", "Sep 3, 2023"],
-    [418, "big drip", "Sep 3, 2023"],
-    [419, "Sport Mode (Prod. by Versa)", "Sep 3, 2023"],
-    [420, "Minute Man (prod. by Young Asko)", "Sep 3, 2023"],
-    [421, "Get Tha Cream", "Sep 3, 2023"],
-    [422, "HOMICIDE (Prod. by Jhetso)", "Aug 29, 2023"]
+    [1, "🏀 BΔllin (CΔnt TΔlk) prod. by fΔkeflo..."],
+    [2, "RΔinMΔker (FΔkeFlowers)"],
+    [3, "BΔns On Me (prod by BenJonesBeats)"],
+    [4, "pΔy the Bills (prod. by fΔkeflowers)"],
+    [5, "Singin Blue (prod by deemarc)"],
+    [6, "Keep Up (I jus wanna drip) prod. by D..."],
+    [7, "DΔNZE OpenVerze (prod by BenJonesBe..."],
+    [8, "Why You Goin So FΔst (it's like thΔt)..."],
+    [9, "ThΔt Δint Me (FΔkeFlowers) Light it Up"],
+    [10, "R4W (Prod. by fΔkeFlowers)"],
+    [11, "Come Thru Love (Prod. DJPΔIN1)"],
+    [12, "Money In my hΔnd (Prod. by fΔkeflow..."],
+    [13, "ReΔl Dumb Shit (FΔkeFlowers)"],
+    [14, "plΔyin on my phone (beΔtsByΔppu)"],
+    [15, "Check it Out (prod by fΔkeflowers)"],
+    [16, "Δll Liez (Prod By DjPain1) Painkilla"],
+    [17, "keep countin up (prod. by MiΔ_JayCee)"],
+    [18, "BΔnk Right Now"],
+    [19, "Δll Δlone (open verse) (prod. by xo)"],
+    [20, "CΔllin Me (prod. fakeflowers) #twilightz..."],
+    [21, "26th N 10th (fakeflowers)"],
+    [22, "ΔlreΔdy Sold Out (fakeflowers)"],
+    [23, "I get pΔper (save her) prod by. fakeflowers"],
+    [24, "Solo (°)"],
+    [25, "Sunroof (ben jones beats)"],
+    [26, "wrist on froze BASS BOOSTED BONUS (Pr..."],
+    [27, "out here on the block (fakeflowers)"],
+    [28, "Motïonless (Prod by FakeFlowers)"],
+    [29, "Motïonless the Instrumental (Prod by Fa..."],
+    [30, "Δll I Do (prod. fakeflowers)"],
+    [31, "Motionless Instrumental 5 (Prod. by Ge..."],
+    [32, "back in the trenches (fakeflowers)"],
+    [33, "Streets of Gold/NGB (Prod Madderamu..."],
+    [34, "⛈️ Get These Bands/prod. by off:-center..."],
+    [35, "dubs on it (poolofblood) fakeflowers"],
+    [36, "Pink Whitney (RF fam mix)"],
+    [37, "MovN Muzic (bluestrip$) prod. fakeflow..."],
+    [38, "LiVN N YO LiEZ (certified) prod by fake f..."],
+    [39, "Motionless Instrumental 1 (prod. by Ge..."],
+    [40, "Motionless Instrumental 6 (prod. by Ge..."],
+    [41, "Motionless Instrumental 2 (prod. by Ge..."],
+    [42, "Motionless Instrumental 4 (prod. by Ge..."],
+    [43, "Motionless Instrumental 3 (Prod. by Ge..."],
+    [44, "Motionless Instrumental 1 (prod. by Ge..."],
+    [45, "bodies n da back (betwiin)"],
+    [46, "shake iit (just wanna make it) prod fakef..."],
+    [47, "45 below (Prod. DeeMarc) extended ..."],
+    [48, "Drift Away (prod. deemarc)"],
+    [49, "Don't know me"],
+    [50, "crypto"],
+    [51, "GONE HOME"],
+    [52, "Something Else (openVerse) Prod By Day..."],
+    [53, "Off the PlΔne ✈️ (betwiin)"],
+    [54, "make@move"],
+    [55, "(pullin up @magic) Prod by Betwiin"],
+    [56, "(shorty is a vibe) betwiin OPEN Verse ..."],
+    [57, "ThΔ RΔIN ☔☔⚡⛈️"],
+    [58, "Blowin Strong (Chicken Nugget) ft grim..."],
+    [59, "Thru Yo Doe (djpain1)"],
+    [60, "Drip Drop Drip (betwiin)"],
+    [61, "let's get paid (openverse)"],
+    [62, "Imma neva stop ft young spitta"],
+    [63, "ThΔts WhΔt I HΔte (BeatsFromBelow)"],
+    [64, "if u want it (winess beats)"],
+    [65, "So So Long (Stir-it)"],
+    [66, "CyberPunk 2026 (prod by doafloss & da..."],
+    [67, "booze and this bong"],
+    [68, "FΔNTΔ (open verse)"],
+    [69, "Cool It Off (Prod.by Fo'Real Beatzz)"],
+    [70, "raccitup (open verse) betwiin"],
+    [71, "Headshot - prod by Darkness beats"],
+    [72, "lose my mind cypher 2025"],
+    [73, "Gettin Spooky (Prod GS SOUNDS)"],
+    [74, "Gridlock"],
+    [75, "556vs223 (Prod. by DJPain1) Ft BillyBlade"],
+    [76, "The Darkness trap beat prod by Darknes..."],
+    [77, "Purple (Th3 creΔtiv Proce$$)"],
+    [78, "reasy beats (ROSE)"],
+    [79, "Rollin' With The GreΔtest Ft. Rhapalo..."],
+    [80, "NoCapN⁴ Cypher (GoDj) bonus track"],
+    [81, "LΔyLoW (PΔGΔNi)"],
+    [82, "Crosses (beatmage)"],
+    [83, "TrΔp Don't Hit Like Mine (niko) ft B2H..."],
+    [84, "beat edit"],
+    [85, "PΔtek"],
+    [86, "EΔT"],
+    [87, "r.i.m.f.p (betwiin)"],
+    [88, "CantSleepCollab (atlantian)"],
+    [89, "ThΔ RΔIN ☔☔⚡⛈️"],
+    [90, "hate the drip (bricks)"],
+    [91, "everydΔe"],
+    [92, "THE MELODY"],
+    [93, "(FREE) 2Pac Type Beat - Thug Life"],
+    [94, "Don't Play Wit That 🔥"],
+    [95, "moonlight"],
+    [96, "CantSleepCollab"],
+    [97, "Up On ThΔ Roof (Just Floatin)"],
+    [98, "Fantom × DOA beat Remix (FΔll N Lu..."],
+    [99, "2HottAnnoPackbeat2"],
+    [100, "2hotAnnoPackbeat1"],
+    [101, "Hold my Choppa (Prod.One Bite Beats)"],
+    [102, "My Body (BETWIIN)"],
+    [103, "FΔiry MetΔl (doΔ)"],
+    [104, "too Icy (intense)"],
+    [105, "Δre u CrΔZy/ReΔL ((DarknessBeatz)) ..."],
+    [106, "Indiana Jones (Prod. By Majestic Bxnds)"],
+    [107, "1 DΔY (InTheRΔIn)"],
+    [108, "Fantom × DOA beat Remix (FΔII N LuV) i..."],
+    [109, "BS DL Fantom Prod"],
+    [110, "Run It (Betwiin)"],
+    [111, "I'ma Ryda/Supa Wet (ft iCREA8) doa Mix"],
+    [112, "Where did you go2 (boy50)"],
+    [113, "Different"],
+    [114, "AnnoCompPack10"],
+    [115, "AnnoCompPack10 (explicit)"],
+    [116, "ΔLL BLΔCK ft Mikey OT (rapfamebeat)"],
+    [117, "I believe in Ghosts 👻"],
+    [118, "DoΔ I'm Still fly (2025) Mannie Fresh ..."],
+    [119, "got that work/golddigger/$werV (BE..."],
+    [120, "ThΔy wΔnt / BeΔtstΔR (8th Hood) doaX8"],
+    [121, "ONE LAST TIME TRAP BEAT BY DARKNES..."],
+    [122, "Luxury (ΔMG)"],
+    [123, "Brother is Cooked (RapFame track) B..."],
+    [124, "Beat Of The Dat 85 (RapFame Studio)"],
+    [125, "ft.? OPENVERS E (need that smoke)"],
+    [126, "freestyle RF beat"],
+    [127, "Telegram BEAT"],
+    [128, "😇 Trap beat😇 Snow Feather Beat's 🪶"],
+    [129, "100 rfcontest"],
+    [130, "Rew!Nd (RFbeat) blowIN ON that Fi"],
+    [131, "Boy50 (keep Running)"],
+    [132, "PlΔyN No GΔmes ft. BillyBlade /DoA ..."],
+    [133, "NoCΔpN² CYPHER (Kendrick Lamar T..."],
+    [134, "Get Em Gone (Coldblime) open verse"],
+    [135, "164 BPM Storm ThΔ Block(Beat)"],
+    [136, "New Type of Plug (Limit Beats)"],
+    [137, "Need that smoke Instrumental"],
+    [138, "echo"],
+    [139, "BEATSTARS REMIX Challenge ft Joyner L..."],
+    [140, "Run It Up (prod by.)"],
+    [141, "VINIM (Prod.One Bite Beats) ft iCR3A8"],
+    [142, "If you Know ( beeeetwiiin ) OPEN VERSE"],
+    [143, "Go Anno (4 PROFIT)"],
+    [144, "Gas Pump ⛽"],
+    [145, "AD2 BEAT (Froze Up)"],
+    [146, "Can you see"],
+    [147, "Bill Cypher"],
+    [148, "No Roof (ft. iCr3a8) Coldblime"],
+    [149, "CALLN ME ft AcedOut & Lunatic Loona"],
+    [150, "Risk It ΔLL"],
+    [151, "allstar mix chop sample flow"],
+    [152, "Jus Drop It/$leepwalkin (BenJonesBeats)"],
+    [153, "Bring It Back (VDayMix) single"],
+    [154, "Hot Like Summerville"],
+    [155, "Evrybody My Enemy (open verse)"],
+    [156, "(Look How I $lide) Coldblime trapordie r..."],
+    [157, "Look In Her Eyes 👀 (Coldblime)"],
+    [158, "Handle On Me (Coldblime)"],
+    [159, "I B ON MYN (open verse) flossmusicbeat"],
+    [160, "Caliente (FlossMusicBeat)"],
+    [161, "Scrollin (DjPain1)"],
+    [162, "DOA IYF CYPHER 3 ft. i.Cr3a8/Aced.O..."],
+    [163, "AD3 BEAT (Go)Anno"],
+    [164, "e40 - CONMACKULATIONS REMIX C..."],
+    [165, "Genr8r (Prod . by Mans Yany)"],
+    [166, "2 FΔr Out (I'm Out Here) botd11 (You..."],
+    [167, "bOTD10 (GLI$TEN) #beatofthedaydo..."],
+    [168, "ice in my veins (young grizzly)"],
+    [169, "ThΔts WhΔt I HΔte (BeatsFromBelow)"],
+    [170, "Classiq"],
+    [171, "Get Me Right (DjPain1)"],
+    [172, "Δll I Want (beat of the day 8)"],
+    [173, "Secret SΔNtΔ(beat of the Day)12/25/24"],
+    [174, "Don't PlΔy Wit Me ft ICR3A8 (CODE.441)"],
+    [175, "No ScammRz (I'M GOOD) ft ICr3a8"],
+    [176, "Im Goin FΔr (beat by Darkness) OPENVE..."],
+    [177, "DARKNESS BEATS HOOK"],
+    [178, "B.R.I.D.G.E. ft HawkLyfe"],
+    [179, "my zone ft la suca"],
+    [180, "RF BEAT OF THE DAY 5"],
+    [181, "BeatOfTheDay^6 (DONT U)"],
+    [182, "SO DARK (BEAT BY DARKNESS)"],
+    [183, "Already Kno"],
+    [184, "Let back my roof (open verse)"],
+    [185, "Thug 4 The Blues (PUSSY)"],
+    [186, "talk it out (Coldblime)"],
+    [187, "bish u stank (atlantian) BONUS TRACK"],
+    [188, "My Blick (Coldblime)"],
+    [189, "kitchen (coldblime) open"],
+    [190, "Gettin Dirty"],
+    [191, "Cappin"],
+    [192, "BACK2BACK(FLIP IT) Darkness Beats"],
+    [193, "IntroVert - PROD EXCLUSIVELY"],
+    [194, "Look Up"],
+    [195, "keep it down/NASTY ft lil jon (Coldblime)"],
+    [196, "Untitled Oct 9, 2024, 8:10 PM"],
+    [197, "NoCapn cypher"],
+    [198, "*Back Lost* EP MIX Album Prod By (W..."],
+    [199, "RMCs paradise"],
+    [200, "[Crushing Buds] prod by snow feather be..."],
+    [201, "Waited All My Life ft. YG Vicious (DJ-Pai..."],
+    [202, "hands onna nina"],
+    [203, "Like A Baker (RF beat of the day)"],
+    [204, "D£STN¥ ft Tyrique_Aint_No_Saint (Anno ..."],
+    [205, "I Got Yo B"],
+    [206, "untitled drippp"],
+    [207, "Love Iz War (P1)"],
+    [208, "Bussn (3beats) 🚐"],
+    [209, "SΔYONΔRΔ (ft Grimm1) Prod. by Anno ..."],
+    [210, "Tell Me (juiceworld type) free/forkable"],
+    [211, "beat of the day 2"],
+    [212, "shutup turnup (Shutup Ashley)"],
+    [213, "Nobody Love Me (AK Beats)"],
+    [214, "DJPAIN1 ( BRAWLER )"],
+    [215, "don't go (karock)"],
+    [216, "tawp"],
+    [217, "Boomerang/Move ft. Billyon"],
+    [218, "Untitled Aug 31, 2024 1:15 PM"],
+    [219, "BΔK uP(Jacob lethal instrumental)"],
+    [220, "I Kno (RichHomieRemix)"],
+    [221, "Anotha LvL prod by darkness beats"],
+    [222, "Alive In It (DjPain1)"],
+    [223, "DARK N DANGEROUS (DJY2K) FT. GRIM..."],
+    [224, "Fi on me \"GLock in my Lap\" (Coldblime)"],
+    [225, "hi (SP)"],
+    [226, "On DΔ Scooter 🛴 (Prod by Darkness be..."],
+    [227, "So Wet ft OGK Kenny & GrimM1 (prod. ..."],
+    [228, "Δll My Life (Δone)"],
+    [229, "SLΔP EINSTEIN"],
+    [230, "Paradise ft Mikey_ot"],
+    [231, "Put It On"],
+    [232, "Lo' ft GB BubbaHA23 (Prod Exclu5!ve..."],
+    [233, "RF CHOP (Prod by. Young Grizzly)"],
+    [234, "2muchIce (LegionBeats Ft MJ)"],
+    [235, "WOΔ ft. GRIMM1 😈 (TheLegionBeats)"],
+    [236, "redheads"],
+    [237, "VSTΔR - Lift me up ft DoΔ Floss"],
+    [238, "🌬️ (betwiin)"],
+    [239, "realzhxt (betwiin)"],
+    [240, "🤯mind gone🤐 (T&R Beats) Ft GrimM..."],
+    [241, "Porsche Truck (Red Cup) ft Mikey Ot"],
+    [242, "Let Me See it (Be-Twiin)"],
+    [243, "yeat type beat - HUINJA"],
+    [244, "bop REMIX ft mikey_ot (betwiin)"],
+    [245, "CrΔzy (DJFlipp)"],
+    [246, "Go Outside (betwiin)"],
+    [247, "seagulls (prod. dj-Pain 1)free"],
+    [248, "Snow feather beats [Astroid]Trap beT"],
+    [249, "I See You (The Legion Beats) ft Mikey_..."],
+    [250, "JULY BEAT 2"],
+    [251, "🔥 Nitro Circus 🎪 (Prod By DjPain1) ft..."],
+    [252, "Want You ft P2raw (LegionBeats)"],
+    [253, "Echoes - Dark Trap Type Beat - 90BPM"],
+    [254, "556vs223 (Prod. by DJPain1) Ft BillyBlade"],
+    [255, "Slide_(Official Audio)"],
+    [256, "556vs223 (Prod. by DJPain1)"],
+    [257, "Gallardo - Prod. Snow feather beats"],
+    [258, "OPEN VERSE Bouta Bag 💰 (Young_N..."],
+    [259, "Not Δ Game Ft. Mikey_Ot (Prod. by D..."],
+    [260, "FORKEEPS (ft mikeyOT, Grimm1, Doa..."],
+    [261, "Countin Blue ( prod by snow feather b..."],
+    [262, "4 Freestyle (prod Intense)"],
+    [263, "That Ain't It ft Mikey_ot (Novacaine)"],
+    [264, "{FREE} Ambition (Prod WickedBeats)"],
+    [265, "Miss iT ft Mikey OT (Legion Beats)"],
+    [266, "Fading Trap beat 🔥 By snow feather be..."],
+    [267, "Shootchu ft Yuung Grimey"],
+    [268, "Different Division (YoungDrillBeatz)"],
+    [269, "Music Keeps Me Δlive (Legion Beats) ..."],
+    [270, "Slayer (Beatstars. com)"],
+    [271, "I Lost Hope (Prod. by SnowFeather Be..."],
+    [272, "Pull Up (Camcartermusic)"],
+    [273, "RΔdieo (Goin'44ever Logic Instrumen..."],
+    [274, "Once Δ Thug ft. SnowFeather (Prod. b..."],
+    [275, "All Da Time ft. 😈 Grimm1 (Prod. by Ba..."],
+    [276, "Fk Da Game Up (waytoolost)"],
+    [277, "Out Of Time (prod. by Waytoolost)"],
+    [278, "Tourist (snippet) iktj bonus sample"],
+    [279, "Fk Da Game Up (waytoolost)"],
+    [280, "How It Go Down(Prod. Weeley) ft bIll..."],
+    [281, "u already kno (ProD. BEN WAVE)"],
+    [282, "Better Security"],
+    [283, "Multi-player (prod. by SMEBEATS)"],
+    [284, "MimsWorld (JustLikeMe) ft. DoaFloss"],
+    [285, "Like That_(Official Audio) Gone Again"],
+    [286, "DEM RAK's"],
+    [287, "puttin n pain (prod. Skreer)"],
+    [288, "StayFlyyFreestyleMixx(open verse)"],
+    [289, "Gone 4ever ft. Yuung Grimey"],
+    [290, "Hook On It (Fli) Prod. YvngLando"],
+    [291, "F.T.S ft. billyon & Thug P. (prod. by col..."],
+    [292, "BillyBlade - 556 (PROD. BLAZENN)"],
+    [293, "BillyBlade - Get Down ft Doa Floss"],
+    [294, "L♡VE ME"],
+    [295, "Dat Boi Na$ty"],
+    [296, "Dolla fo' Dolla Remix ft Doa Floss"],
+    [297, "(DoaFloss X MurdaBeatz) #CONTEST Thr..."],
+    [298, "skrate 2 da money ft. billyon (openve..."],
+    [299, "Get TF Back (PROD BLAZE)ft DoA_Floss"],
+    [300, "Purple N Grape 🍇 (prod Betwiin) ft ..."],
+    [301, "Cash County (Traumatized Beats)"],
+    [302, "Murdabeatz Remix"],
+    [303, "Banz (Prod. by KayRocJayB£ATS)"],
+    [304, "Gettin Loose FT. RMC1"],
+    [305, "I'm from the streets (damnLuther)"],
+    [306, "Tha Monei (prod. by Intense)"],
+    [307, "set it off(remix) #openverse"],
+    [308, "Cash County (Traumatized Beats)"],
+    [309, "Hope I Make It (ft. RMC_1) prod.by B..."],
+    [310, "set it off"],
+    [311, "5432 (sample)"],
+    [312, "Memories (IKov)"],
+    [313, "2 DA MOON ($INGERS!)"],
+    [314, "DIS shit (Prod. by Be-Twiin)"],
+    [315, "spit different"],
+    [316, "I killed The Joker 🃏 🔫 (be-twiin)"],
+    [317, "Whip Back ft Mikey OT (Prod. Versa)"],
+    [318, "§peedin Δt nite (Prod. @DJY2K)"],
+    [319, "The Low Down Prod by RealBeatzz"],
+    [320, "2 Da Bank"],
+    [321, "BEATz (Prod. By. ATLienInfamous)"],
+    [322, "DopeBoyz - (Prod. EddieB) OT x Snow..."],
+    [323, "MΔD ft. MR. $LOTH (Prod. by DoΔ x B..."],
+    [324, "GOIN OFF - $nowfeather"],
+    [325, "SnowMan- Cold HeΔrted ft DoΔ Flo$..."],
+    [326, "$tep BΔck ft DoΔFloss"],
+    [327, "💧"],
+    [328, "$pitt FlΔmez (Prod. by Kay Roc)"],
+    [329, "I Turn Blu 🥶 (Prod. by $nowfeather b..."],
+    [330, "$pitt FlΔmez (Prod. by Kay Roc)"],
+    [331, "bow chicka wow wow"],
+    [332, "Perkalator ft Mikey_ot"],
+    [333, "skittlez"],
+    [334, "IlluminΔti - Ft. Mikey_OT (Prod. By. AT..."],
+    [335, "Floss Music (realbeatz)"],
+    [336, "Anotha Cup"],
+    [337, "MIKEY_OT - Payroll"],
+    [338, "P2RAW TrapitOut FT DOAflo$$"],
+    [339, "open ver$3 x TrapitOut FT DOAflo$$"],
+    [340, "DollA$ ft. Grimm1 (Prod. T&R x DoA)"],
+    [341, "Dope boys ft. (Prod @Eddie__B)"],
+    [342, "The Bounce (Prod by Exclusive Heat)"],
+    [343, "SoDope ft DoA Floss"],
+    [344, "Shark Bites- (DoA Floss x ATLienInfam..."],
+    [345, "5432(sample)"],
+    [346, "Grimm1 ft DoA_Floss (Prod by Lazy Ri..."],
+    [347, "Da Bottom 2.0- (Prod. By. ATLienInfa..."],
+    [348, "IT's AliV3 - (Prod. by White Eyes Beats)"],
+    [349, "PlΔy This Δt My FunerΔL"],
+    [350, "Faster (Prod. KristyanUK)"],
+    [351, "DollΔ'$ (Prod. T&R x DoΔ)"],
+    [352, "rap rock 165 bpm"],
+    [353, "SΔL$Δ *LEΔk*"],
+    [354, "I'\"m Gone (Prod. BE-Twiin BeΔts)"],
+    [355, "Dont Touch My Ride (trashbagbeats)"],
+    [356, "I'm $o Busted"],
+    [357, "In The Sky (Prod. by Boger)"],
+    [358, "Guud Mornin' (Prod. by kayrocbeats)"],
+    [359, "B4reΔL {prod.t&R}"],
+    [360, "On God (prod. by Svgarloops)"],
+    [361, "Intro (GS sounds)"],
+    [362, "Ratchet (Santana star beats)"],
+    [363, "Yo Gurl (prod. svgarbeatz)"],
+    [364, "bad dreams (Prod by DJ Kronic Beats)"],
+    [365, "Losin' Love ft. DoΔ Flo$$"],
+    [366, "Nobody Knows (prod by Gibbo)"],
+    [367, "Got That Thang ft. DoA Flo$$"],
+    [368, "powor flo (Prod. by Lazy Ryda)"],
+    [369, "45 below (Prod. DeeMarc)"],
+    [370, "Rak (LQ) LEaK"],
+    [371, "Mikey OT - (Get yo bag up) ft. DoA Fl..."],
+    [372, "HΔND$ ON !T (Prod.One Bite Beats)"],
+    [373, "GRIND3R (093N V3R§£) YouTube beat"],
+    [374, "Hands On It ((open verse))(Prod.One Bit..."],
+    [375, "Flood (Prod. by 4L3X_LJS_)Remix Pro..."],
+    [376, "Bodies Droppin' ( by RealBeatzz )"],
+    [377, "Water (Ft. TooDope$Aaron) \"Icy Twat\""],
+    [378, "No More (prod. tha Venom Musik) EX..."],
+    [379, "WAK (Snippet) EXTENDED EDITION"],
+    [380, "Party (ft Bomber MC & Fred Nice)"],
+    [381, "Eyes Closed (SGL)"],
+    [382, "King Raiza - Get Wit It (ft. Doa_Flo..."],
+    [383, "Medicine (Prod. by @bandlab)"],
+    [384, "BONUS TRACK * Hold !t (Screwed & Sl..."],
+    [385, "Hold !t (prod.by Real beatz)"],
+    [386, "Dance_Flo (Prod. by 2HazzzeBeats)"],
+    [387, "Double Up (Remix) Prod. by 71ter"],
+    [388, "Double Up (Remix) Prod. by Z1ter"],
+    [389, "Tee'd Up (Prod. By Atlieninfamous)"],
+    [390, "King Raiza - Pipe Down ft. DoA Flo$$"],
+    [391, "Them Boyy (atlieninfamous)"],
+    [392, "Hop N Da Bak (atlieninfamous)"],
+    [393, "All My Fans R (prod. by KayRoeB£..."],
+    [394, "So Dangerous (unreleased snippet)"],
+    [395, "CNN"],
+    [396, "Bakin' $oda (WeAreRawTalent)"],
+    [397, "Yoom. (WeAreRawTalent)"],
+    [398, "RYDE (fo'real beatz)"],
+    [399, "GWALLΔ (freestyle) prod. 1weeley"],
+    [400, "2o3 (This is the §outh)"],
+    [401, "Double up (prod. Ziter)"],
+    [402, "MAD (Bandlab Beats)"],
+    [403, "Playing Wit Da Beats (Fo'real Beatz)"],
+    [404, "WNDO DWN (Fo'real Beatz)"],
+    [405, "AIN RYT (Fo'real Beatz)"],
+    [406, "So Wrong (bonus Trak)"],
+    [407, "MONEI (Prod Keeanuu)"],
+    [408, "Money N Da Wall (Prod. by Naylee)"],
+    [409, "Shooter's On Go (prod. by Lexel) ft Lexel"],
+    [410, "Rxck Shxt (Prod. by Zupehr)"],
+    [411, "FALLN (prod. by Winess)"],
+    [412, "GLTCHN (Fo'real Beatz)"],
+    [413, "auto2oon (Fo'real Beatz)"],
+    [414, "Ready 2 Go (prod. by Justintimebeats)"],
+    [415, "What §he Wants"],
+    [416, "No Mañana snippet(prod. by Crunkai..."],
+    [417, "BLU BNJMN (Prod. Crunkaintdead)"],
+    [418, "big drip"],
+    [419, "Sport Mode (Prod. by Versa)"],
+    [420, "Minute Man (prod. by Young Asko)"],
+    [421, "Get Tha Cream"],
+    [422, "HOMICIDE (Prod. by Jhetso)"]
   ];
 
   function escapeHtml(str) {
@@ -872,60 +895,45 @@ footer {
   }
 
   const TOTAL = RAW_CATALOG.length;
-  const tracks = RAW_CATALOG.map(([num, title, date]) => {
-    const isBeat = RED_BEATS.has(num);
-    const override = TRACK_LINKS[num] || {};
-    const buyUrl = override.buyUrl || null;
-    const purchasable = Boolean(buyUrl && override.purchasable !== false);
-    return {
-      num,
-      title: override.title || title,
-      date,
-      isBeat,
-      purchasable,
-      buyUrl,
-      bandlabUrl: override.bandlabUrl || BANDLAB_FALLBACK
-    };
-  });
+  const tracks = RAW_CATALOG.map(([num, title]) => ({
+    num,
+    title,
+    isBeat: RED_BEATS.has(num),
+    price: PRICE_TEXT
+  }));
 
   const btn = document.getElementById("toggleCatalogBtn");
   const panel = document.getElementById("independentCatalogPanel");
   const search = document.getElementById("catalogSearch");
   const list = document.getElementById("catalogList");
   const meta = document.getElementById("catalogMeta");
+  const modal = document.getElementById("orderModal");
+  const orderForm = document.getElementById("orderForm");
+  const orderTrackLabel = document.getElementById("orderTrackLabel");
+  const paypalPayLink = document.getElementById("paypalPayLink");
+  const buyerEmail = document.getElementById("buyerEmail");
+  const closeOrderModal = document.getElementById("closeOrderModal");
+  const orderStatus = document.getElementById("orderStatus");
+
   let filter = "all";
+  let activeTrack = null;
 
   function render() {
     const q = (search.value || "").trim().toLowerCase();
     const rows = tracks.filter(t => {
       if (filter === "beats" && !t.isBeat) return false;
       if (!q) return true;
-      return (
-        String(t.num).includes(q) ||
-        t.title.toLowerCase().includes(q) ||
-        t.date.toLowerCase().includes(q)
-      );
+      return String(t.num).includes(q) || t.title.toLowerCase().includes(q);
     });
-    const buyCount = rows.filter(t => t.purchasable && t.buyUrl).length;
-    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size} · Purchasable: ${buyCount}`;
-    list.innerHTML = rows.map(t => {
-      const hasBuy = Boolean(t.purchasable && t.buyUrl);
-      const targetUrl = hasBuy ? t.buyUrl : (t.bandlabUrl || BANDLAB_FALLBACK);
-      const rowClass = hasBuy ? "is-purchasable" : "is-stream";
-      const titleClass = `${t.isBeat ? "beat-red" : ""} ${hasBuy ? "catalog-buy-link" : ""}`.trim();
-      const badge = hasBuy
-        ? `<a class="catalog-tag catalog-buy-badge" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">BUY ↗</a>`
-        : `<a class="catalog-tag catalog-stream-badge" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">BANDLAB 🎧</a>`;
-
-      return `
-        <li class="catalog-item ${rowClass}">
-          <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
-          <a class="catalog-title ${titleClass}" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.title)}</a>
-          <span class="catalog-date">${escapeHtml(t.date)}</span>
-          ${badge}
-        </li>
-      `;
-    }).join("");
+    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size} · Price: ${PRICE_TEXT} each (PayPal Business)`;
+    list.innerHTML = rows.map(t => `
+      <li class="catalog-item">
+        <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
+        <span class="catalog-title ${t.isBeat ? "beat-red" : ""}">${escapeHtml(t.title)}</span>
+        <span class="catalog-price">${escapeHtml(t.price)}</span>
+        <button type="button" class="catalog-buy-btn" data-buy-num="${t.num}">BUY $1</button>
+      </li>
+    `).join("");
   }
 
   btn.addEventListener("click", () => {
@@ -945,6 +953,61 @@ footer {
   });
 
   search.addEventListener("input", render);
+
+  list.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-buy-num]");
+    if (!trigger) return;
+    const num = Number(trigger.dataset.buyNum);
+    activeTrack = tracks.find(t => t.num === num);
+    if (!activeTrack) return;
+    orderTrackLabel.textContent = `#${String(activeTrack.num).padStart(3, "0")} — ${activeTrack.title} (${PRICE_TEXT})`;
+    paypalPayLink.href = PAYPAL_BUSINESS_URL;
+    buyerEmail.value = "";
+    orderStatus.textContent = "Complete the $1.00 PayPal Business payment, then submit your email.";
+    modal.classList.add("open");
+  });
+
+  closeOrderModal.addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  orderForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!activeTrack) return;
+    const email = buyerEmail.value.trim();
+    const payload = {
+      trackNum: activeTrack.num,
+      trackTitle: activeTrack.title,
+      price: PRICE_TEXT,
+      paymentMethod: "PayPal Business",
+      buyerEmail: email,
+      submittedAt: new Date().toISOString()
+    };
+
+    if (ORDER_WEBHOOK_URL) {
+      orderStatus.textContent = "Sending order notice...";
+      try {
+        const res = await fetch(ORDER_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        orderStatus.textContent = res.ok
+          ? "Notice sent! Jesse will email your secure link after verifying your PayPal payment."
+          : "Webhook rejected the request. Check ORDER_WEBHOOK_URL.";
+      } catch {
+        orderStatus.textContent = "Network error sending notice. Use the email fallback below.";
+      }
+    } else {
+      const subject = encodeURIComponent(`PayPal Business Purchase #${String(activeTrack.num).padStart(3, "0")}`);
+      const body = encodeURIComponent(
+        `You received a purchase request.\n\nTrack: #${String(activeTrack.num).padStart(3, "0")} - ${activeTrack.title}\nPrice: ${PRICE_TEXT}\nPayment: PayPal Business\nBuyer Email: ${email}`
+      );
+      window.location.href = `mailto:${encodeURIComponent(FALLBACK_NOTIFY_EMAIL)}?subject=${subject}&body=${body}`;
+      orderStatus.textContent = "Opened your email client to notify Jesse.";
+    }
+  });
 })();
 </script>
 </body>
