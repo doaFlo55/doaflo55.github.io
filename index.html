@@ -305,7 +305,7 @@ footer {
     <section class="b">
       <div class="locked-heading">INDEPENDENT CATALOG ($1.00 EACH — PAYPAL BUSINESS)</div>
       <div class="in" style="text-align:center">
-        <p class="m" style="margin-top:0">Pay $1.00 via PayPal Business, submit your email, and receive a secure delivery link after verification (1&ndash;422).</p>
+        <p class="m" style="margin-top:0">Pay $1.00 each via PayPal Business (max 40 per order), submit your email, and receive a secure delivery link after verification (1&ndash;422).</p>
         <div class="catalog-controls" style="justify-content:center;margin-bottom:10px;">
           <button type="button" class="catalog-filter active" data-filter="all">All (422)</button>
           <button type="button" class="catalog-filter" data-filter="beats">Beats (Red)</button>
@@ -419,7 +419,7 @@ footer {
     <p id="orderTrackLabel" class="g" style="margin:0 0 10px;font-size:.9em;"></p>
     <form id="orderForm">
       <div style="margin-bottom:12px;">
-        <a id="paypalPayLink" class="btn btn-cyan" target="_blank" rel="noopener noreferrer" style="margin-top:0;width:100%;text-align:center;">1. Pay $1.00 on PayPal Business</a>
+        <a id="paypalPayLink" class="btn btn-cyan" target="_blank" rel="noopener noreferrer" style="margin-top:0;width:100%;text-align:center;">1. Pay on PayPal Business ($1.00 each &bull; max 40/order)</a>
       </div>
       <label for="buyerEmail" class="m" style="display:block;font-size:.82em;margin-bottom:4px;">2. Your Email (for secure delivery link after payment)</label>
       <input id="buyerEmail" type="email" required placeholder="buyer@example.com" class="catalog-input" style="width:100%;margin-bottom:10px;">
@@ -435,10 +435,11 @@ footer {
 <script>
 (function() {
   // === CONFIGURE THESE BEFORE DEPLOYING ===
-  const PAYPAL_BUSINESS_URL = "https://paypal.me/YOUR_BUSINESS_LINK";
+  const PAYPAL_BUSINESS_URL = "https://www.paypal.com/ncp/payment/PLB-D4MZB7FD3Q96";
   const ORDER_WEBHOOK_URL = ""; // Optional: e.g. "https://formspree.io/f/YOUR_FORM_ID"
   const FALLBACK_NOTIFY_EMAIL = "YOUR_EMAIL@example.com";
   const PRICE_TEXT = "$1.00";
+  const MAX_PER_ORDER = 40;
 
   const RED_BEATS = new Set([29, 31, 39, 40, 41, 42, 43, 44, 137, 219, 273]);
 
@@ -907,7 +908,7 @@ footer {
       if (!q) return true;
       return String(t.num).includes(q) || t.title.toLowerCase().includes(q);
     });
-    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size} · Price: ${PRICE_TEXT} each (PayPal Business)`;
+    meta.textContent = `Showing ${rows.length} of ${TOTAL} · Red beats: ${RED_BEATS.size} · Price: ${PRICE_TEXT} each (max ${MAX_PER_ORDER}/order · PayPal Business)`;
     list.innerHTML = rows.map(t => `
       <li class="catalog-item">
         <span class="catalog-num">#${String(t.num).padStart(3, "0")}</span>
@@ -938,10 +939,10 @@ footer {
     const num = Number(trigger.dataset.buyNum);
     activeTrack = tracks.find(t => t.num === num);
     if (!activeTrack) return;
-    orderTrackLabel.textContent = `#${String(activeTrack.num).padStart(3, "0")} — ${activeTrack.title} (${PRICE_TEXT})`;
+    orderTrackLabel.textContent = `#${String(activeTrack.num).padStart(3, "0")} — ${activeTrack.title} (${PRICE_TEXT} each · max ${MAX_PER_ORDER} per order)`;
     paypalPayLink.href = PAYPAL_BUSINESS_URL;
     buyerEmail.value = "";
-    orderStatus.textContent = "Complete the $1.00 PayPal Business payment, then submit your email.";
+    orderStatus.textContent = `Complete your payment on PayPal Business (up to ${MAX_PER_ORDER} tracks at a time), then submit your email.`;
     modal.classList.add("open");
   });
 
@@ -958,6 +959,7 @@ footer {
       trackNum: activeTrack.num,
       trackTitle: activeTrack.title,
       price: PRICE_TEXT,
+      maxPerOrder: MAX_PER_ORDER,
       paymentMethod: "PayPal Business",
       buyerEmail: email,
       submittedAt: new Date().toISOString()
@@ -980,7 +982,7 @@ footer {
     } else {
       const subject = encodeURIComponent(`PayPal Business Purchase #${String(activeTrack.num).padStart(3, "0")}`);
       const body = encodeURIComponent(
-        `You received a purchase request.\n\nTrack: #${String(activeTrack.num).padStart(3, "0")} - ${activeTrack.title}\nPrice: ${PRICE_TEXT}\nPayment: PayPal Business\nBuyer Email: ${email}`
+        `You received a purchase request.\n\nTrack: #${String(activeTrack.num).padStart(3, "0")} - ${activeTrack.title}\nPrice: ${PRICE_TEXT} each (max ${MAX_PER_ORDER}/order)\nPayment: PayPal Business\nBuyer Email: ${email}`
       );
       window.location.href = `mailto:${encodeURIComponent(FALLBACK_NOTIFY_EMAIL)}?subject=${subject}&body=${body}`;
       orderStatus.textContent = "Opened your email client to notify Jesse.";
