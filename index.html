@@ -154,14 +154,40 @@ ul { margin: 6px 0 10px; padding-left: 18px; }
   margin: 8px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
 }
 .bandlab-album-item {
-  padding: 6px 8px;
   border-left: 3px solid #1b4f66;
   background: rgba(235, 248, 255, 0.75);
   font-size: .84em;
+}
+.bandlab-album-item details > summary {
+  padding: 7px 9px;
+  font-size: .96em;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.bandlab-album-item details > summary::after {
+  content: "+";
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.bandlab-album-item details[open] > summary::after {
+  content: "−";
+}
+.bandlab-tracklist {
+  margin: 0;
+  padding: 6px 10px 8px 26px;
+  border-top: 1px solid rgba(0, 45, 70, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: .92em;
+}
+.bandlab-tracklist li {
+  padding: 2px 0;
 }
 .btn {
   display: inline-block;
@@ -359,25 +385,284 @@ footer {
           <div class="bandlab-albums-box">
             <div style="font-weight:700;margin-bottom:4px;">BandLab Releases (16 Total)</div>
             <p class="m" style="margin:0 0 8px;font-size:.84em;">
-              You can check out the albums on BandLab before purchasing any music.
+              You can check out the albums on BandLab before purchasing any music. Tap any release below to preview its tracklist.
             </p>
             <ul class="bandlab-albums-list">
-              <li class="bandlab-album-item"><strong>Eclipze</strong> &bull; Album &bull; 15 tracks</li>
-              <li class="bandlab-album-item"><strong>Motionless</strong> &bull; Single &bull; 2 tracks</li>
-              <li class="bandlab-album-item"><strong>BANDO&Delta;</strong> &bull; Mixtape &bull; 20 tracks</li>
-              <li class="bandlab-album-item"><strong>Motionless Instrumentals &Delta;lbum</strong> &bull; EP &bull; 7 tracks</li>
-              <li class="bandlab-album-item"><strong>CYBERFLOSS</strong> &bull; Album &bull; 16 tracks</li>
-              <li class="bandlab-album-item"><strong>Mi 488</strong> &bull; Album &bull; 14 tracks</li>
-              <li class="bandlab-album-item"><strong>Back Lost (DoAxMoT)</strong> &bull; Mixtape &bull; 1 track</li>
-              <li class="bandlab-album-item"><strong>C&Delta;use I'm M&Delta;d</strong> &bull; Album &bull; 15 tracks</li>
-              <li class="bandlab-album-item"><strong>The Masked MixTape (non-profit) 2025</strong> &bull; Mixtape &bull; 13 tracks</li>
-              <li class="bandlab-album-item"><strong>Why Is It So D&Delta;rk (Darkness Beats X Do&Delta;)</strong> &bull; Album &bull; 12 tracks</li>
-              <li class="bandlab-album-item"><strong>&Delta;ct2 (SoloDo&Delta;)</strong> &bull; Album &bull; 13 tracks</li>
-              <li class="bandlab-album-item"><strong>&Delta;ct One</strong> &bull; Album &bull; 15 tracks</li>
-              <li class="bandlab-album-item"><strong>FOR*EV3R D&Delta;RK</strong> &bull; LP &bull; 15 tracks</li>
-              <li class="bandlab-album-item"><strong>Auto2oon In The Dark</strong> &bull; Album &bull; 15 tracks</li>
-              <li class="bandlab-album-item"><strong>FMS Legion Pack EP (streaming)</strong> &bull; Playlist/EP &bull; 6 tracks</li>
-              <li class="bandlab-album-item"><strong>FMSxPAIN-1 Unlmtd Dre&Delta;ms Ep Pack</strong> &bull; Playlist/EP &bull; 13 tracks</li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Eclipze</strong> &bull; Album &bull; 15 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>&Delta;ll Liez (Prod By DjPain1) Painkilla</li>
+                    <li>pl&Delta;yin on my phone (be&Delta;tsBy&Delta;ppu)</li>
+                    <li>p&Delta;y the Bills (prod. by f&Delta;keflowers)</li>
+                    <li>Come Thru Love (Prod. DJP&Delta;IN1)</li>
+                    <li>Singin Blue (prod by deemarc)</li>
+                    <li>&#127936;B&Delta;llin (C&Delta;nt T&Delta;lk)prod. by f&Delta;keflowers</li>
+                    <li>Why You Goin So F&Delta;st ( it's like th&Delta;t )</li>
+                    <li>Keep Up (I jus wanna drip) prod. by Darkness Beats</li>
+                    <li>B&Delta;ns On Me (prod by BenJonesBeats)</li>
+                    <li>Money In my h&Delta;nd (Prod. by f&Delta;keflowers)</li>
+                    <li>Re&Delta;l Dumb Shit (F&Delta;keFlowers)</li>
+                    <li>Check it Out (prod by f&Delta;keflowers)</li>
+                    <li>Th&Delta;t &Delta;int Me (F&Delta;keFlowers) Light it Up</li>
+                    <li>R4W (Prod. by f&Delta;keflowers)</li>
+                    <li>R&Delta;inM&Delta;ker (F&Delta;keFlowers)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Motionless</strong> &bull; Single &bull; 2 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Mot&iuml;onless (Prod by FakeFlowers)</li>
+                    <li>Mot&iuml;onless the Instrumental (Prod by FakeFlowers)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>BANDO&Delta;</strong> &bull; Mixtape &bull; 20 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>out here on the block (fakeflowers)</li>
+                    <li>&Delta;ll I Do (prod. fakeflowers)</li>
+                    <li>dubs on it (poolofblood)fakeflowers</li>
+                    <li>back in the trenches (fakeflowers)</li>
+                    <li>MovN Muzic (bluestrip$) prod. fakeflowers</li>
+                    <li>wrist on froze BASS BOOSTED BONUS</li>
+                    <li>Check it Out (prod by f&Delta;keflowers)</li>
+                    <li>Sunroof (ben jones beats)</li>
+                    <li>Streets of Gold/NGB (Prod Madderamusic)</li>
+                    <li>LiVN N YO LiEZ (certified) prod by fakeflowers</li>
+                    <li>26th N 10th (fakeflowers)</li>
+                    <li>&Delta;lre&Delta;dy Sold Out (fakeflowers)</li>
+                    <li>I get p&Delta;per (save her)prod by. fakeflowers</li>
+                    <li>B&Delta;nk Right Now</li>
+                    <li>keep countin up (prod. by Mi&Delta;_JayCee)</li>
+                    <li>C&Delta;llin Me (prod. fakeflowers) #twilightz</li>
+                    <li>Pink Whitney (RF fam mix)</li>
+                    <li>&Delta;ll &Delta;lone (open verse) (prod. by xo)</li>
+                    <li>Solo (&deg;)</li>
+                    <li>&#9730;&#9889;Get These Bands/prod. by off:-center</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Motionless Instrumentals &Delta;lbum</strong> &bull; EP &bull; 7 tracks</span></summary>
+                  <ol class="bandlab-tracklist"><li class="m">Tracklist preview pending sync from BandLab.</li></ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>CYBERFLOSS</strong> &bull; Album &bull; 16 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Drift Away (prod. deemarc)</li>
+                    <li>crypto</li>
+                    <li>shake iit (just wanna make it) prod fakeflowers</li>
+                    <li>bodies n da back (betwiin)</li>
+                    <li>45 below (Prod. DeeMarc) extended</li>
+                    <li>Don't know me</li>
+                    <li>Off the Pl&Delta;ne &#9992;&#65039; (betwiin)</li>
+                    <li>Something Else (openVerse) Prod By DayDreamZzBeats</li>
+                    <li>(pullin up @magic) Prod by Betwiin</li>
+                    <li>(shorty is a vibe) betwiin OPEN Verse</li>
+                    <li>Blowin Strong (Chicken Nugget) ft grimm1</li>
+                    <li>Thru Yo Doe (djpain1)</li>
+                    <li>Drip Drop Drip (betwiin)</li>
+                    <li>F&Delta;NT&Delta; (open verse)</li>
+                    <li>let's get paid (openverse)</li>
+                    <li>Imma neva stop ft young spitta</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Mi 488</strong> &bull; Album &bull; 14 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Whip$ on Whip$ (BandlabBeats)</li>
+                    <li>Bakin' $oda (WeAreRawTalent)</li>
+                    <li>CNN</li>
+                    <li>Lamborghini (Produced By DJPrimeC)</li>
+                    <li>Hop N Da Bak (atlieninfamous)</li>
+                    <li>GWALL&Delta; (freestyle) prod. 1weeley</li>
+                    <li>2o3 (This is the &sect;outh)</li>
+                    <li>RYDE (fo'real beatz)</li>
+                    <li>Yoom. (WeAreRawTalent)</li>
+                    <li>Tee'd Up (Prod. By Atlieninfamous)</li>
+                    <li>Them Boyy (atlieninfamous)</li>
+                    <li>Dance_Flo (Prod. by 2HazzzeBeats)</li>
+                    <li>Double up (prod. Ziter)</li>
+                    <li>Double Up (Remix) Prod. by Z1ter</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Back Lost (DoAxMoT)</strong> &bull; Mixtape &bull; 1 track</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>*Back Lost* EP MIX Album Prod By (W)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>C&Delta;use I'm M&Delta;d</strong> &bull; Album &bull; 15 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>hate the drip (bricks)</li>
+                    <li>L&Delta;yLoW (P&Delta;G&Delta;Ni)</li>
+                    <li>Rollin' With The Gre&Delta;test Ft. Rhapalo</li>
+                    <li>E&Delta;T</li>
+                    <li>M&Delta;RZ</li>
+                    <li>Th&Delta; R&Delta;IN &#9730;&#9730;&#9889;&#9925;</li>
+                    <li>Don't Play Wit That &#128293;</li>
+                    <li>Hold my Choppa (Prod.One Bite Beats)</li>
+                    <li>CantSleepCollab (atlantian)</li>
+                    <li>My Body (BETWIIN)</li>
+                    <li>Tr&Delta;p Don't Hit Like Mine (niko) ft B2H</li>
+                    <li>Purple (Th3 cre&Delta;tiv Proce$$)</li>
+                    <li>moonlight</li>
+                    <li>P&Delta;tek</li>
+                    <li>Lost in The Darkness</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>The Masked MixTape (non-profit) 2025</strong> &bull; Mixtape &bull; 13 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>No Roof (ft. iCr3a8) Coldblime</li>
+                    <li>keep it down/NASTY ft lil jon (Coldblime)</li>
+                    <li>Don't Pl&Delta;y Wit Me ft ICR3A8 (CODE.441)</li>
+                    <li>B.R.I.D.G.E. ft HawkLyfe</li>
+                    <li>DOA IYF CYPHER 3 ft. i.Cr3a8/Aced.Out</li>
+                    <li>(Look How I $lide) Coldblime trapordie remix</li>
+                    <li>Get Em Gone (Coldblime) open verse</li>
+                    <li>My Blick (Coldblime)</li>
+                    <li>Evrybody My Enemy (open verse)</li>
+                    <li>Risk It &Delta;LL</li>
+                    <li>Look In Her Eyes &#128064; (Coldblime)</li>
+                    <li>Handle On Me (Coldblime)</li>
+                    <li>e40 - CONMACKULATIONS REMIX</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Why Is It So D&Delta;rk (Darkness Beats X Do&Delta;)</strong> &bull; Album &bull; 12 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>SO DARK (BEAT BY DARKNESS)</li>
+                    <li>Im Goin F&Delta;r (beat by Darkness) OPENVERS</li>
+                    <li>I Lost Hope (Prod. by SnowFeather Beats)</li>
+                    <li>GOIN OFF - $nowfeather</li>
+                    <li>On D&Delta; Scooter &#128756; (Prod by Darkness beats)</li>
+                    <li>BACK2BACK(FLIP IT) Darkness Beats</li>
+                    <li>The Low Down Prod by RealBeatzz</li>
+                    <li>Stretcher prod by DarknessBeats</li>
+                    <li>Anotha LvL prod by darkness beats</li>
+                    <li>Once &Delta; Thug ft. SnowFeather (Prod. by Darkness)</li>
+                    <li>I Turn Blu &#129398; (Prod. by $nowfeather beats)</li>
+                    <li>Floss Music (realbeatz)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>&Delta;ct2 (SoloDo&Delta;)</strong> &bull; Album &bull; 13 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Countin Blue ( prod by snow feather beats)</li>
+                    <li>My N&Delta;me ( prod Snow feather beats )</li>
+                    <li>4 Freestyle (prod Intense)</li>
+                    <li>R&Delta;dieo (Goin'44ever Logic Instrumental)</li>
+                    <li>I sell Yayo (Prod. Soulker)</li>
+                    <li>Pull Up (Camcartermusic)</li>
+                    <li>Tourist (snippet) iktj bonus sample</li>
+                    <li>Comin In(prod. Weeley)</li>
+                    <li>Slayer (Beatstars. com)</li>
+                    <li>Gotta Check (Yunnik Beatz)</li>
+                    <li>Better Security</li>
+                    <li>MoniOnMe (Pluto)</li>
+                    <li>Out Of Time (prod. by Waytoolost)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>&Delta;ct One</strong> &bull; Album &bull; 15 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>I'm Gone (Prod. BE-Twiin Be&Delta;ts)</li>
+                    <li>bad dreams (Prod by DJ Kronic Beats)</li>
+                    <li>Indiana Jones (Prod. By Majestic Bxnds)</li>
+                    <li>B4re&Delta;L {prod.t&amp;R}</li>
+                    <li>On God (prod. by Svgarloops)</li>
+                    <li>S&Delta;L$A *LE&Delta;k*</li>
+                    <li>Ratchet (Santana star beats)</li>
+                    <li>Pl&Delta;y This &Delta;t My Funer&Delta;L</li>
+                    <li>Nobody Knows (prod by Gibbo)</li>
+                    <li>Yo Gurl (prod. svgarbeatz)</li>
+                    <li>I'm $o Busted</li>
+                    <li>Guud Mornin' (Prod. by kayrocbeats)</li>
+                    <li>Shark Bites- (DoA Floss x ATLienInfamous)</li>
+                    <li>Da Bottom 2.0- (Prod. By. ATLienInfamous)</li>
+                    <li>SoDope ft DoA Floss</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>FOR*EV3R D&Delta;RK</strong> &bull; LP &bull; 15 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Water (Ft. TooDope$Aaron) "Icy Twat"</li>
+                    <li>Eyes Closed (SGL)</li>
+                    <li>Cool It Off (Prod.by Fo'Real Beatzz)</li>
+                    <li>What It DuE? (Prod. By Be-Twiin Beats)</li>
+                    <li>&Delta;Ir it Out (Prod. DTL!)</li>
+                    <li>Fake Friends (Contest Beat)</li>
+                    <li>WHN I DO IT (Prod. by Like O Productions)</li>
+                    <li>No More (prod. tha Venom Musik) Extended Edition</li>
+                    <li>WAK (Snippet) EXTENDED EDITION</li>
+                    <li>&Delta;T !T (Prod. by 13GRAM$)</li>
+                    <li>WE N D&Delta; HOU$E (Prod by T&amp;R Be&Delta;ts)</li>
+                    <li>King Raiza - Get Wit It (ft. Doa_Floss)</li>
+                    <li>PAPER (prod by. Fo 'Real Beatz)</li>
+                    <li>Hold !t (prod.by Real beatz)</li>
+                    <li>BONUS TRACK * Hold !t (Screwed &amp; Chopped)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>Auto2oon In The Dark</strong> &bull; Album &bull; 15 tracks</span></summary>
+                  <ol class="bandlab-tracklist">
+                    <li>Go Savage (Fo'Real Beatz)</li>
+                    <li>WNDO DWN (Fo'real Beatz)</li>
+                    <li>AIN RYT (Fo'real Beatz)</li>
+                    <li>MONEI (Prod Keeanuu)</li>
+                    <li>Money N Da Wall (Prod. by Naylee)</li>
+                    <li>Rxck Shxt (Prod. by Zupehr)</li>
+                    <li>Shooter's On Go (prod. by Lexel) ft Lexel</li>
+                    <li>FALLN (prod. by Winess)</li>
+                    <li>GLTCHN (Fo'real Beatz)</li>
+                    <li>What &sect;he Wants</li>
+                    <li>No Ma&ntilde;ana snippet (prod. by Crunkaintdead)</li>
+                    <li>BLU BNJMN (Prod. Crunkaintdead)</li>
+                    <li>HOMICIDE (Prod. by Jhetso)</li>
+                    <li>Playing Wit Da Beats (Fo'real Beatz)</li>
+                    <li>MAD (Bandlab Beats)</li>
+                  </ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>FMS Legion Pack EP (streaming)</strong> &bull; Playlist/EP &bull; 6 tracks</span></summary>
+                  <ol class="bandlab-tracklist"><li class="m">Tracklist preview pending sync from BandLab.</li></ol>
+                </details>
+              </li>
+              <li class="bandlab-album-item">
+                <details>
+                  <summary><span><strong>FMSxPAIN-1 Unlmtd Dre&Delta;ms Ep Pack</strong> &bull; Playlist/EP &bull; 13 tracks</span></summary>
+                  <ol class="bandlab-tracklist"><li class="m">Tracklist preview pending sync from BandLab.</li></ol>
+                </details>
+              </li>
             </ul>
           </div>
 
@@ -1022,7 +1307,7 @@ footer {
   let activeTrack = null;
 
   // Keep collapsible sections collapsed on load
-  document.querySelectorAll("details").forEach(d => d.removeAttribute("open"));
+  document.querySelectorAll("section.b > details, .team-sublist > details").forEach(d => d.removeAttribute("open"));
 
   function render() {
     const q = (search.value || "").trim().toLowerCase();
