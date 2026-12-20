@@ -142,6 +142,27 @@ ul { margin: 6px 0 10px; padding-left: 18px; }
   font-size: 1.1em;
   color: #000;
 }
+.bandlab-albums-box {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid rgba(0, 45, 70, 0.4);
+  background: rgba(255, 255, 255, 0.78);
+  text-align: left;
+}
+.bandlab-albums-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px;
+}
+.bandlab-album-item {
+  padding: 6px 8px;
+  border-left: 3px solid #1b4f66;
+  background: rgba(235, 248, 255, 0.75);
+  font-size: .84em;
+}
 .btn {
   display: inline-block;
   margin-top: 8px;
@@ -334,7 +355,33 @@ footer {
           <div class="m" style="font-size:.82em;font-weight:700;letter-spacing:.06em;margin-bottom:10px;">BANDLAB PROFILE</div>
           <img src="./1946.jpg" loading="lazy" decoding="async" onerror="this.style.display='none'" alt="DOA FLOSS">
           <div class="bl-name"><strong>DOA FLOSS</strong></div>
-          <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:0">LISTEN ON BANDLAB</a>
+
+          <div class="bandlab-albums-box">
+            <div style="font-weight:700;margin-bottom:4px;">BandLab Releases (16 Total)</div>
+            <p class="m" style="margin:0 0 8px;font-size:.84em;">
+              You can check out the albums on BandLab before purchasing any music.
+            </p>
+            <ul class="bandlab-albums-list">
+              <li class="bandlab-album-item"><strong>Eclipze</strong> &bull; Album &bull; 15 tracks</li>
+              <li class="bandlab-album-item"><strong>Motionless</strong> &bull; Single &bull; 2 tracks</li>
+              <li class="bandlab-album-item"><strong>BANDO&Delta;</strong> &bull; Mixtape &bull; 20 tracks</li>
+              <li class="bandlab-album-item"><strong>Motionless Instrumentals &Delta;lbum</strong> &bull; EP &bull; 7 tracks</li>
+              <li class="bandlab-album-item"><strong>CYBERFLOSS</strong> &bull; Album &bull; 16 tracks</li>
+              <li class="bandlab-album-item"><strong>Mi 488</strong> &bull; Album &bull; 14 tracks</li>
+              <li class="bandlab-album-item"><strong>Back Lost (DoAxMoT)</strong> &bull; Mixtape &bull; 1 track</li>
+              <li class="bandlab-album-item"><strong>C&Delta;use I'm M&Delta;d</strong> &bull; Album &bull; 15 tracks</li>
+              <li class="bandlab-album-item"><strong>The Masked MixTape (non-profit) 2025</strong> &bull; Mixtape &bull; 13 tracks</li>
+              <li class="bandlab-album-item"><strong>Why Is It So D&Delta;rk (Darkness Beats X Do&Delta;)</strong> &bull; Album &bull; 12 tracks</li>
+              <li class="bandlab-album-item"><strong>&Delta;ct2 (SoloDo&Delta;)</strong> &bull; Album &bull; 13 tracks</li>
+              <li class="bandlab-album-item"><strong>&Delta;ct One</strong> &bull; Album &bull; 15 tracks</li>
+              <li class="bandlab-album-item"><strong>FOR*EV3R D&Delta;RK</strong> &bull; LP &bull; 15 tracks</li>
+              <li class="bandlab-album-item"><strong>Auto2oon In The Dark</strong> &bull; Album &bull; 15 tracks</li>
+              <li class="bandlab-album-item"><strong>FMS Legion Pack EP (streaming)</strong> &bull; Playlist/EP &bull; 6 tracks</li>
+              <li class="bandlab-album-item"><strong>FMSxPAIN-1 Unlmtd Dre&Delta;ms Ep Pack</strong> &bull; Playlist/EP &bull; 13 tracks</li>
+            </ul>
+          </div>
+
+          <a href="https://www.bandlab.com/doa_floss" target="_blank" rel="noopener noreferrer" class="btn">LISTEN ON BANDLAB</a>
         </div>
       </div>
     </section>
